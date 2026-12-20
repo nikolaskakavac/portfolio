@@ -3,6 +3,8 @@ export const releaseWorkFiles = [
   'agentmasterclass-desktop.png',
   'agentmasterclass-mobile.webp',
   'agentmasterclass-program-mobile.webp',
+  'aurea-hero-1440.webp',
+  'aurea-hero-720.webp',
   'arbexpc.png',
   'arbex-plan.webp',
   'arbex-plan-640.webp',

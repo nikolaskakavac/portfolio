@@ -7,13 +7,11 @@ import ProjectShowcase from './components/ProjectShowcase'
 import TechStackStrip from './components/TechStackStrip'
 import InquiryForm from './components/InquiryForm'
 import { AgencyHandoff, ConnectedWorkflow, ServiceShowcases } from './components/StudioShowcase'
-import { portfolioGroups, projectLabel } from './projects.js'
-import { approvedEngineeringProjects } from './engineering-projects.js'
+import { featuredProject, portfolioGroups, projectLabel } from './projects.js'
 import { pagePath, siteDescription, siteUrl, socialPreview } from './site.js'
 import './index.css'
 
 const inquiryAccessKey = import.meta.env.VITE_WEB3FORMS_ACCESS_KEY?.trim()
-const heroProject = approvedEngineeringProjects.find(project => project.id === 'arbexfund')
 
 
 const copy = {
@@ -175,9 +173,25 @@ function App({ page }) {
               </div>
             </div>
           </div>
-          <a className="hero-product" href={pagePath(lang, heroProject)}>
-            <img src={withBase(heroProject.previewImage)} srcSet={`${withBase(heroProject.previewSmallImage)} 640w, ${withBase(heroProject.previewImage)} 1160w`} sizes="(max-width: 960px) 92vw, 43vw" alt={lang === 'sr' ? 'ArbexFund, originalni ekran za izbor paketa' : 'ArbexFund, original plan-selection interface'} width={heroProject.imageWidth} height={heroProject.imageHeight} decoding="async" fetchPriority="high" />
-            <span className="hero-product-caption"><strong>ArbexFund</strong><span>{t.work.view}<HiChevronRight aria-hidden="true" /></span></span>
+          <a className="hero-product" href="https://aurea.skaledigitals.com/" target="_blank" rel="noreferrer" aria-label={lang === 'sr' ? 'Otvori AUREA Properties koncept' : 'Open AUREA Properties concept'}>
+            <span className="hero-stack">
+              <img className="hero-screen hero-screen-rear" src={withBase(featuredProject.desktop)} alt="" width={featuredProject.imageWidth} height={featuredProject.imageHeight} loading="lazy" decoding="async" />
+              <img
+                className="hero-screen hero-screen-front"
+                src={withBase('work/aurea-hero-1440.webp')}
+                srcSet={`${withBase('work/aurea-hero-720.webp')} 720w, ${withBase('work/aurea-hero-1440.webp')} 1440w`}
+                sizes="(max-width: 960px) 92vw, 34vw"
+                alt={lang === 'sr' ? 'AUREA Properties, koncept sajta za nekretnine' : 'AUREA Properties real estate website concept'}
+                width={1440}
+                height={900}
+                decoding="async"
+                fetchPriority="high"
+              />
+              <span className="hero-phone" aria-hidden="true">
+                <img src={withBase(featuredProject.detailImage)} alt="" width={featuredProject.detailWidth} height={featuredProject.detailHeight} loading="lazy" decoding="async" />
+              </span>
+            </span>
+            <span className="hero-product-caption"><strong>AUREA Properties · {lang === 'sr' ? 'Koncept' : 'Concept'}</strong><HiChevronRight aria-hidden="true" /></span>
           </a>
         </div>
       </section>
