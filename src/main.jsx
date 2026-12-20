@@ -1,10 +1,22 @@
 import { StrictMode } from 'react'
-import { createRoot } from 'react-dom/client'
+import { createRoot, hydrateRoot } from 'react-dom/client'
 import './index.css'
 import App from './App.jsx'
+import { pageMetadata, pagePath, resolvePage } from './site.js'
 
-createRoot(document.getElementById('root')).render(
+const root = document.getElementById('root')
+const page = resolvePage(window.location.pathname)
+const key = page.notFound ? '404' : pagePath(page.lang, page.project)
+const app = (
   <StrictMode>
-    <App />
-  </StrictMode>,
+    <App page={page} />
+  </StrictMode>
 )
+
+if (root.dataset.page === key && document.documentElement.lang === (page.lang === 'sr' ? 'sr-Latn' : 'en')) {
+  hydrateRoot(root, app)
+} else {
+  document.title = pageMetadata(page).title
+  document.documentElement.lang = page.lang === 'sr' ? 'sr-Latn' : 'en'
+  createRoot(root).render(app)
+}

@@ -1,230 +1,333 @@
 import { useEffect, useRef, useState } from 'react'
-import { AnimatePresence } from 'framer-motion'
-import { HiArrowRight, HiArrowTopRightOnSquare, HiEnvelope, HiXMark } from 'react-icons/hi2'
-import { LuAppWindow, LuPanelsTopLeft, LuWorkflow } from 'react-icons/lu'
+import { HiChevronRight, HiEnvelope } from 'react-icons/hi2'
+import CaseStudy from './components/CaseStudy'
+import ArbexProof from './components/ArbexProof'
 import PremiumNavbar from './components/PremiumNavbar'
-import Preloader from './components/Preloader'
+import ProjectShowcase from './components/ProjectShowcase'
+import TechStackStrip from './components/TechStackStrip'
+import { AgencyHandoff, ConnectedWorkflow, ServiceShowcases } from './components/StudioShowcase'
+import { portfolioGroups, projectLabel } from './projects.js'
+import { pagePath, siteDescription, siteUrl, socialPreview } from './site.js'
 import './index.css'
 
-const WEB3FORMS_ACCESS_KEY = '5de8edb8-24d9-4d3f-bebb-5a76d387c456'
-const SITE_URL = 'https://www.skaledigitals.com/'
-const SITE_DESCRIPTION = 'We design and build websites, web applications and business systems that help growing businesses sell, automate and scale.'
-const serviceIcons = [LuPanelsTopLeft, LuAppWindow, LuWorkflow]
+const inquiryAccessKey = import.meta.env.VITE_WEB3FORMS_ACCESS_KEY?.trim()
 
-const projects = [
-  {
-    id: 'aurea-properties', title: 'AUREA Properties', concept: true,
-    eyebrow: { en: 'Real Estate · Concept', sr: 'Nekretnine · Koncept' },
-    summary: { en: 'Premium digital experience for discovering exceptional properties.', sr: 'Premium digitalno iskustvo za pronalaženje izuzetnih nekretnina.' },
-    challenge: { en: 'Premium property agencies need to present a selective offer without making discovery feel slow or complicated.', sr: 'Premium agencije moraju predstaviti pažljivo odabranu ponudu bez usporavanja i komplikovanja pretrage.' },
-    solution: { en: 'An editorial concept that balances property discovery, brand confidence, and a direct path to inquiry.', sr: 'Editorial koncept koji povezuje pregled nekretnina, povjerenje u brend i direktan put do upita.' },
-    engineering: { en: 'A responsive interface direction built around clear listing hierarchy, intentional imagery, and focused inquiry paths.', sr: 'Responsive pravac interfejsa zasnovan na jasnoj hijerarhiji oglasa, pažljivoj fotografiji i fokusiranom putu do upita.' },
-    capabilities: { en: ['Property discovery', 'Editorial direction', 'Inquiry flow', 'Responsive concept'], sr: ['Pregled nekretnina', 'Editorial pravac', 'Tok upita', 'Responsive koncept'] },
-    flow: { en: ['Visitor', 'Explore properties', 'Review details', 'Contact agency'], sr: ['Posjetilac', 'Pregled ponude', 'Detalji nekretnine', 'Kontakt sa agencijom'] },
-    desktop: 'work/aurea-properties-desktop.png', imageWidth: 1887, imageHeight: 1079, mobile: null, url: null,
-  },
-  {
-    id: 'vanta-96', title: 'VANTA//96', concept: true,
-    eyebrow: { en: 'E-commerce · Concept', sr: 'E-commerce · Koncept' },
-    summary: { en: 'Editorial streetwear commerce experience built around bold products and culture.', sr: 'Editorial streetwear prodajno iskustvo izgrađeno oko upečatljivih proizvoda i kulture.' },
-    challenge: { en: 'Streetwear commerce needs to make each drop feel distinct while keeping product discovery and purchase intent clear.', sr: 'Streetwear prodavnica mora svakom dropu dati poseban karakter, uz jasan pregled proizvoda i put do kupovine.' },
-    solution: { en: 'A product-first concept that combines campaign art direction, release context, and a focused shopping entry point.', sr: 'Koncept fokusiran na proizvod koji spaja kampanjski vizuelni pravac, kontekst kolekcije i jasan ulaz u kupovinu.' },
-    engineering: { en: 'A responsive commerce direction designed for strong imagery, release-led navigation, and direct product actions.', sr: 'Responsive commerce pravac prilagođen snažnim vizualima, navigaciji kroz kolekcije i direktnim akcijama proizvoda.' },
-    capabilities: { en: ['E-commerce', 'Drop storytelling', 'Product discovery', 'Responsive concept'], sr: ['E-commerce', 'Priča kolekcije', 'Pregled proizvoda', 'Responsive koncept'] },
-    flow: { en: ['Visitor', 'Discover drop', 'Explore product', 'Shop'], sr: ['Posjetilac', 'Otkrivanje kolekcije', 'Pregled proizvoda', 'Kupovina'] },
-    desktop: 'work/vanta-96-desktop.png', imageWidth: 1898, imageHeight: 1068, mobile: null, url: null,
-  },
-  {
-    id: 'nova', title: 'NOVA', concept: true,
-    eyebrow: { en: 'AI / SaaS · Concept', sr: 'AI / SaaS · Koncept' },
-    summary: { en: 'Modern AI SaaS product experience combining a marketing website with an intuitive application dashboard.', sr: 'Savremeno AI SaaS iskustvo koje povezuje marketinški sajt sa intuitivnim aplikacijskim dashboardom.' },
-    challenge: { en: 'An AI product needs to explain its value quickly while making the transition from marketing promise to product workflow feel natural.', sr: 'AI proizvod mora brzo objasniti vrijednost i prirodno povezati marketinško obećanje sa radom u aplikaciji.' },
-    solution: { en: 'A concept direction for one consistent system across product positioning, onboarding, and the core application experience.', sr: 'Koncept jedinstvenog sistema za pozicioniranje proizvoda, onboarding i glavno iskustvo aplikacije.' },
-    engineering: { en: 'A scalable interface direction with reusable product patterns, clear information hierarchy, and workflow-focused states.', sr: 'Skalabilan pravac interfejsa sa ponovljivim obrascima, jasnom hijerarhijom informacija i stanjima fokusiranim na tok rada.' },
-    capabilities: { en: ['Marketing website', 'Product dashboard', 'Onboarding', 'Design system'], sr: ['Marketinški sajt', 'Dashboard proizvoda', 'Onboarding', 'Dizajn sistem'] },
-    flow: { en: ['Visitor', 'Understand product', 'Create account', 'Enter workspace'], sr: ['Posjetilac', 'Razumijevanje proizvoda', 'Kreiranje naloga', 'Ulazak u radni prostor'] },
-    desktop: 'work/nova-desktop.png', imageWidth: 1850, imageHeight: 811, mobile: 'work/nova-mobile.png', url: null,
-  },
-  {
-    id: 'agentmasterclass', title: 'AgentMasterclass',
-    eyebrow: { en: 'Real estate education', sr: 'Edukacija za agente nekretnina' },
-    summary: { en: 'A program website that helps new and working real estate agents find the right in-person training path.', sr: 'Sajt programa koji početnicima i agentima nekretnina pomaže da pronađu odgovarajuću obuku uživo.' },
-    challenge: { en: 'Beginners and working agents need different information before choosing a training program.', sr: 'Početnicima i agentima koji već rade potrebne su različite informacije prije izbora programa obuke.' },
-    solution: { en: 'The public pages separate the two audiences, present both programs, and show clear entry points to apply or continue to payment.', sr: 'Javne stranice razdvajaju dvije grupe, predstavljaju oba programa i pokazuju jasne ulaze za prijavu ili nastavak plaćanja.' },
-    capabilities: { en: ['Education website', 'Two program paths', 'Application entry', 'Mobile experience'], sr: ['Sajt za edukaciju', 'Dva programa', 'Prijava', 'Mobilno iskustvo'] },
-    flow: { en: ['Visitor', 'Choose a path', 'Compare programs', 'View a program', 'Apply'], sr: ['Posjetilac', 'Izbor puta', 'Poređenje programa', 'Pregled programa', 'Prijava'] },
-    desktop: 'work/agentmasterclass-desktop.png', mobile: 'work/agentmasterclass-mobile.png',
-    detailImage: 'work/agentmasterclass-program-mobile.png',
-    detailCaption: { en: 'Program selection on mobile', sr: 'Izbor programa na telefonu' },
-    url: 'https://agentmasterclass.rs',
-  },
-]
 
 const copy = {
   en: {
     nav: { work: 'Work', services: 'Services', process: 'Process', about: 'About', contact: 'Contact' },
-    hero: { eyebrow: 'Independent software studio', title: <>We build digital systems <br />that grow your business.</>, body: 'From high-converting websites to custom web apps, payments and automated workflows — we design and build the systems behind growing businesses.', primary: 'Start a Project', secondary: 'View Our Work', capabilities: ['Websites', 'Web Apps', 'Payments', 'Automations'] },
-    work: { eyebrow: 'Selected work', title: 'Designed with business in mind.', body: 'Concept directions and client products across real estate, commerce, SaaS, and education.', view: 'View case study' },
-    problems: { eyebrow: 'Problems we solve', title: 'When your business outgrows a basic website.', items: ["You're handling applications manually.", 'Payments and customer data live in different places.', "Your website doesn't connect to the way your business actually works."], closing: "That's where we come in." },
-    services: { eyebrow: 'What we build', title: 'Digital infrastructure, without the agency overhead.', items: [['Websites', 'You need a better way to attract and convert customers.'], ['Web Applications', 'Your product needs functionality beyond a traditional website.'], ['Automations & Integrations', 'Your business needs payments, data, and workflows to work together.']] },
-    statement: { label: 'Our operating advantage', title: <>Lean by design.<br /><span>Built to perform.</span></>, body: 'Modern tools and hands-on engineering let us move quickly without compromising the decisions that matter — structure, usability, reliability, and business fit.', points: ['Direct collaboration', 'Modern development', 'Production-ready'] },
-    process: { eyebrow: 'Process', title: 'Clear from first conversation to launch.', steps: [['Understand', 'We map the business, users, workflow, and requirements before development begins.'], ['Design', 'We shape the structure, experience, and visual direction.'], ['Build', 'We implement the product and connect the systems it needs.'], ['Launch', 'We test, refine, deploy, and prepare the next steps.']] },
-    about: { eyebrow: 'Why Skale', title: 'Small by design.', body: 'Work directly with Nikola, who designs and builds the solution and understands both your business problem and its technical implementation.', second: 'No account-manager layers or unnecessary handoffs. A lean process keeps decisions close to the work and responsibility clear from first conversation to launch.', direct: 'Direct collaboration with Nikola' },
-    proof: { eyebrow: 'Client perspective', title: 'Trust is built in the work.' },
-    contact: { eyebrow: 'Start a conversation', title: <>Have something in mind?<br />Let’s figure out how to build it.</>, body: 'Best fit for businesses that need more than a template.', call: 'Start a Project', name: 'Name', email: 'Email', type: 'Project type', details: 'Tell us about the project', send: 'Send project brief', sending: 'Sending…', success: 'Thanks. Your project brief was sent successfully.', error: 'The message could not be sent. Please try again or email skaledigitalss@gmail.com.', types: ['Business website', 'Web application', 'Business system / integration', 'Redesign', 'Not sure yet'] },
-    case: { problem: 'Business problem', system: 'System', flow: 'Customer flow', engineering: 'Engineering', technology: 'Technology' },
-    footer: 'Digital products for growing businesses.',
+    hero: { eyebrow: 'Independent software and automation studio', title: ['Digital systems built', 'around your business.'], body: 'We build custom software, websites and automations that simplify operations, connect your tools and help your business grow.', primary: 'Discuss your project', secondary: 'Explore our work', client: 'Client project', caseStudy: 'View case study', desktopAlt: 'AgentMasterclass homepage for desktop', mobileAlt: 'AgentMasterclass homepage on mobile' },
+    groups: { client: 'Featured client work', lab: 'Engineering Lab', additional: 'Additional selected work' },
+    partners: { title: 'Development for agencies', body: 'Engineering support for a defined project or an ongoing collaboration. We build frontends, full-stack applications and APIs for agencies in the Balkans and abroad.', detail: 'We agree on scope, handoff, testing and documentation up front. White-label delivery and confidentiality can be agreed for each engagement.', cta: 'Discuss an agency partnership' },
+    work: { title: 'Selected work', view: 'View case study', desktop: 'desktop preview', mobile: 'mobile preview' },
+    services: { title: 'What we build', body: 'Make sales easier, manage daily operations or connect the tools you already use.', scope: 'The interface examples below show what these services can look like.', items: [
+      ['Websites & E-commerce', 'Make it easier for customers to understand your offer, book an appointment or buy online.', 'Web design and development · Landing pages · Online stores · Booking'],
+      ['Custom Software & Business Systems', 'Manage customers, appointments and daily operations in one place, or turn a product idea into a working first version.', 'Custom CRM · Internal tools · Dashboards · Client portals · SaaS and MVP development'],
+      ['AI & Workflow Automation', 'Reduce repetitive admin work by routing enquiries, extracting data from documents or adding an assistant to an existing app.', 'AI integration · AI assistants · Document retrieval · Workflow automation'],
+      ['Payment Systems & Integrations', 'Connect checkout, incoming payment events and customer records so staff can follow transactions in one place.', 'Stripe and crypto integrations · Webhooks · Transaction records · Third-party APIs'],
+    ] },
+    systems: { title: 'One booking. Everything else happens automatically.', body: 'See how a connected booking, customer record, payment and reminder can save a service business repetitive administrative work.', steps: [
+      ['Website', 'A visitor chooses a service.'], ['Booking', 'They select a time.'], ['Customer record', 'The booking updates the customer record.'], ['Operations', 'Staff see the next appointment.'], ['Payments', 'The payment is linked to the booking.'], ['Follow-up', 'A reminder goes out automatically.'],
+    ] },
+    process: { title: 'From first call to launch', steps: [['Discovery', 'We agree on the problem and who will use the solution.'], ['Proposal', 'We clarify the scope, budget and schedule.'], ['Design and build', 'You review the key screens and workflows as we build them.'], ['Test and launch', 'We test the main tasks, publish the work and show you how to use it.'], ['After launch', 'We agree on support and which improvements to tackle next.']] },
+    about: { eyebrow: 'About the studio', title: 'Independent by design.', body: 'SkaleDigitals is an independent studio for software development and digital solutions. We take projects from the first brief through design, development and launch.', second: 'We agree on what the project needs to do, explain technical decisions in plain language and show you how to use what we build.' },
+    contact: { eyebrow: 'Contact', title: 'Tell us what you need.', body: 'Tell us what you want to improve, what tools you use today and where you need help. You can also email the studio directly.', name: 'Name', email: 'Email', type: 'Project type', choose: 'Choose a project type', details: 'Tell us about the project', send: 'Send project brief', sending: 'Sending…', success: 'Thanks. Your project brief was sent successfully.', error: 'The message could not be sent. Please try again or email skaledigitalss@gmail.com.', types: ['Website or online store', 'Custom software', 'AI or automation', 'Systems or integrations', 'Redesign', 'Not sure yet'] },
+    case: { problem: 'Business problem', system: 'System', flow: 'Customer flow', engineering: 'Engineering', technology: 'Technology', capabilities: 'Project features' },
+    footer: 'Independent software development studio',
   },
   sr: {
-    nav: { work: 'Radovi', services: 'Usluge', process: 'Proces', about: 'O nama', contact: 'Kontakt' },
-    hero: { eyebrow: 'Nezavisni softverski studio', title: <>Gradimo digitalne sisteme <br />koji razvijaju vaš biznis.</>, body: 'Gradimo sajtove koji jasno vode do upita, web aplikacije, tokove plaćanja i automatizovane procese za firme koje rastu.', primary: 'Započni projekat', secondary: 'Pogledaj radove', capabilities: ['Sajtovi', 'Web aplikacije', 'Plaćanja', 'Automatizacije'] },
-    work: { eyebrow: 'Izdvojeni radovi', title: 'Dizajnirano sa poslovnim ciljem.', body: 'Koncepti i proizvodi iz oblasti nekretnina, trgovine, SaaS-a i edukacije.', view: 'Otvori case study' },
-    problems: { eyebrow: 'Problemi koje rješavamo', title: 'Kada vaš biznis preraste osnovni sajt.', items: ['Prijave i dalje obrađujete ručno.', 'Plaćanja i podaci o klijentima nalaze se na različitim mjestima.', 'Vaš sajt nije povezan sa načinom na koji biznis stvarno funkcioniše.'], closing: 'Tu mi preuzimamo.' },
-    services: { eyebrow: 'Šta gradimo', title: 'Digitalna infrastruktura bez agencijske birokratije.', items: [['Sajtovi', 'Treba vam bolji način da privučete i pretvorite posjetioce u klijente.'], ['Web aplikacije', 'Vašem proizvodu treba više funkcionalnosti od tradicionalnog sajta.'], ['Automatizacije i integracije', 'Plaćanja, podaci i poslovni tokovi treba da rade zajedno.']] },
-    statement: { label: 'Naša operativna prednost', title: <>Efikasan razvoj.<br /><span>Pouzdana izvedba.</span></>, body: 'Savremeni alati i praktičan inženjering ubrzavaju rad bez kompromisa u odlukama koje su važne — strukturi, upotrebljivosti, pouzdanosti i poslovnoj svrsi.', points: ['Direktna saradnja', 'Savremen razvoj', 'Spremno za produkciju'] },
-    process: { eyebrow: 'Proces', title: 'Jasno od prvog razgovora do objave.', steps: [['Razumijevanje', 'Mapiramo biznis, korisnike, tok rada i zahtjeve prije početka razvoja.'], ['Dizajn', 'Oblikujemo strukturu, iskustvo i vizuelni pravac.'], ['Izrada', 'Gradimo proizvod i povezujemo sisteme koji su mu potrebni.'], ['Objava', 'Testiramo, dorađujemo, objavljujemo i planiramo sljedeće korake.']] },
-    about: { eyebrow: 'Zašto Skale', title: 'Namjerno mali.', body: 'Sarađujete direktno sa Nikolom, koji osmišljava i gradi rješenje uz razumijevanje poslovnog problema i tehničke izvedbe.', second: 'Bez posrednika i suvišnih koraka. Dogovori su direktni, a odgovornost jasna od prvog razgovora do objave.', direct: 'Direktna saradnja sa Nikolom' },
-    proof: { eyebrow: 'Iskustva klijenata', title: 'Poverenje se gradi kroz rad.' },
-    contact: { eyebrow: 'Započnimo razgovor', title: <>Imate nešto na umu?<br />Hajde da vidimo kako da to izgradimo.</>, body: 'Najbolje odgovara biznisima kojima treba više od gotovog šablona.', call: 'Započni projekat', name: 'Ime', email: 'Email', type: 'Tip projekta', details: 'Opišite projekat', send: 'Pošalji brief', sending: 'Šalje se…', success: 'Hvala. Vaš projektni brief je uspješno poslat.', error: 'Poruka nije poslata. Pokušajte ponovo ili pišite na skaledigitalss@gmail.com.', types: ['Poslovni sajt', 'Web aplikacija', 'Poslovni sistem / integracija', 'Redizajn', 'Nisam siguran'] },
-    case: { problem: 'Poslovni problem', system: 'Sistem', flow: 'Put korisnika', engineering: 'Inženjering', technology: 'Tehnologije' },
-    footer: 'Digitalni proizvodi za rastuće biznise.',
+    nav: { work: 'Projekti', services: 'Usluge', process: 'Proces', about: 'O nama', contact: 'Kontakt' },
+    hero: { eyebrow: 'Nezavisni studio za softver i automatizaciju', title: ['Digitalni sistemi za', 'vaše poslovanje.'], body: 'Izrađujemo softver po mjeri, sajtove i automatizacije koje olakšavaju svakodnevni rad, povezuju vaše alate i pomažu razvoju poslovanja.', primary: 'Razgovarajmo o projektu', secondary: 'Pogledajte radove', client: 'Projekat za klijenta', caseStudy: 'O projektu', desktopAlt: 'Naslovna strana sajta AgentMasterclass na računaru', mobileAlt: 'Naslovna strana sajta AgentMasterclass na telefonu' },
+    groups: { client: 'Izdvojeni klijentski projekti', lab: 'Inženjerski projekti', additional: 'Ostali izdvojeni radovi' },
+    partners: { title: 'Razvoj za digitalne agencije', body: 'Podrška za jedan projekat ili dugoročniju saradnju. Za agencije iz regiona i inostranstva razvijamo korisničke interfejse, kompletne aplikacije i API-je.', detail: 'Unaprijed dogovaramo obim posla, predaju, testiranje i dokumentaciju. Rad pod vašim brendom i povjerljivost uređujemo dogovorom.', cta: 'Razgovarajmo o saradnji' },
+    work: { title: 'Izdvojeni projekti', view: 'Pogledajte projekat', desktop: 'prikaz na računaru', mobile: 'prikaz na telefonu' },
+    services: { title: 'Šta izrađujemo', body: 'Olakšajte prodaju i svakodnevni rad ili povežite alate koje već koristite.', scope: 'Primjeri interfejsa ispod prikazuju kako ova rješenja mogu izgledati.', items: [
+      ['Sajtovi i online prodavnice', 'Pomozite kupcima da brzo razumiju ponudu, rezervišu termin ili kupe proizvod preko sajta.', 'Dizajn i izrada sajtova · Stranice za kampanje · Online prodavnice · Rezervacije'],
+      ['Softver po mjeri', 'Vodite klijente, termine i svakodnevne poslove na jednom mjestu ili razvijte prvu verziju novog proizvoda.', 'CRM · Interni alati · Poslovni pregledi · Portali za klijente · Aplikacije na pretplatu'],
+      ['AI i automatizacija', 'Smanjite ručni rad: automatski proslijedite upite, preuzmite podatke iz dokumenata ili dodajte AI asistenta postojećoj aplikaciji.', 'Ugradnja AI funkcija · Asistenti i agenti za zadatke · Obrada dokumenata · Automatizacija poslovnih procesa'],
+      ['Plaćanja i integracije', 'Povežite naplatu, obavještenja o uplatama i podatke o kupcima da biste mogli pratiti transakcije na jednom mjestu.', 'Stripe i kripto plaćanja · Webhook obavještenja · Evidencija transakcija · API integracije'],
+    ] },
+    systems: { title: 'Jedna rezervacija. Sve ostalo ide automatski.', body: 'Primjer kako povezivanje rezervacija, evidencije klijenata, uplata i podsjetnika može smanjiti svakodnevni administrativni posao.', steps: [
+      ['Sajt', 'Posjetilac bira uslugu.'], ['Rezervacija', 'Bira slobodan termin.'], ['Evidencija klijenata', 'Rezervacija ažurira zapis o klijentu.'], ['Organizacija rada', 'Zaposleni vide naredni termin.'], ['Plaćanje', 'Uplata se povezuje sa rezervacijom.'], ['Podsjetnik', 'Klijent automatski dobija podsjetnik.'],
+    ] },
+    process: { title: 'Od prvog razgovora do objave', steps: [['Razgovor', 'Dogovaramo koji problem rješavamo i ko će koristiti rješenje.'], ['Ponuda', 'Utvrđujemo obim posla, budžet i rokove.'], ['Dizajn i izrada', 'Tokom izrade zajedno pregledamo ključne ekrane i korake.'], ['Provjera i objava', 'Testiramo glavne zadatke, objavljujemo projekat i pokazujemo vam kako se koristi.'], ['Poslije objave', 'Dogovaramo podršku i naredna unapređenja.']] },
+    about: { eyebrow: 'O studiju', title: 'Nezavisan studio.', body: 'SkaleDigitals razvija softver i digitalna rješenja za poslovanje. Vodimo projekat od prvog razgovora do dizajna, izrade i objave.', second: 'Dogovaramo šta vam je potrebno, tehničke odluke objašnjavamo jednostavno i pokazujemo vam kako da koristite rješenje nakon objave.' },
+    contact: { eyebrow: 'Kontakt', title: 'Recite nam šta vam treba.', body: 'Opišite šta želite da unaprijedite, koje alate već koristite i gdje vam treba pomoć. Možete nam pisati i direktno na imejl.', name: 'Ime', email: 'Imejl', type: 'Vrsta projekta', choose: 'Izaberite vrstu projekta', details: 'Opišite projekat', send: 'Pošaljite upit', sending: 'Šalje se…', success: 'Hvala. Vaš upit je uspješno poslat.', error: 'Poruka nije poslata. Pokušajte ponovo ili pišite na skaledigitalss@gmail.com.', types: ['Sajt ili online prodavnica', 'Softver po mjeri', 'AI ili automatizacija', 'Sistemi ili integracije', 'Redizajn', 'Još nisam siguran'] },
+    case: { problem: 'Poslovni problem', system: 'Rješenje', flow: 'Koraci za korisnika', engineering: 'Tehnička izvedba', technology: 'Tehnologije', capabilities: 'Mogućnosti projekta' },
+    footer: 'Nezavisni studio za razvoj softvera',
   },
 }
 
-// TODO: Confirm the exact wording and publication permission for each testimonial before final client outreach.
-const testimonials = [
-  { name: 'Kosta Kurteš', company: 'ArbexFund', en: 'ArbexFund got a much more serious online presence. The platform now presents the offer more clearly and moves users toward contact faster.', sr: 'ArbexFund je dobio mnogo ozbiljniji online nastup. Platforma sada jasnije prikazuje ponudu i brže vodi korisnika ka kontaktu.' },
-  { name: 'Daniel Foster', company: 'SaaS startup', en: 'We needed a site that looked sharp enough for investors but still simple for customers. The result gave us a cleaner pitch and a more serious presence.', sr: 'Trebao nam je sajt dovoljno ozbiljan za investitore, ali i jednostavan za korisnike. Rezultat je doneo jasniju prezentaciju i ozbiljniji nastup.' },
-  { name: 'Stefan Soldo', company: 'Business website client', en: 'The collaboration was clear from start to finish. I got a website that looks professional, runs fast, and presents the service much better.', sr: 'Saradnja je bila jasna od početka do kraja. Dobio sam sajt koji izgleda profesionalno, radi brzo i mnogo bolje predstavlja uslugu.' },
-]
+function ProjectGroup({ group, entries, lang, t, withBase, motionPaused }) {
+  return <section className="portfolio-group" aria-labelledby={`work-${group}`}>
+    <h3 id={`work-${group}`}>{t.groups[group]}</h3>
+    <div className="project-list">
+      {entries.map((project) => <article className={`project-feature project-${project.id}`} key={project.id}>
+        <a className="project-preview" href={pagePath(lang, project)}>
+          {project.desktop && <ProjectShowcase project={project} lang={lang} labels={t.work} asset={withBase} motionPaused={motionPaused} />}
+          <div className="project-copy">
+            <h4>{project.title}</h4>
+            <p className="project-classification">{[projectLabel(project, lang), project.eyebrow[lang]].filter(Boolean).join(' · ')}</p>
+            <p>{(project.previewSummary || project.summary)[lang]}</p>
+            {(project.showcaseNote || project.screenshotNote) && <p className="project-screenshot-note">{(project.id === 'arbexfund' ? project.screenshotNote : project.showcaseNote || project.screenshotNote)[lang]}</p>}
+            <span className="project-link">{t.work.view}<HiChevronRight aria-hidden="true" /></span>
+          </div>
+        </a>
+      </article>)}
+    </div>
+  </section>
+}
 
-function App() {
-  const [lang, setLang] = useState('en')
-  const [showIntroLoader, setShowIntroLoader] = useState(() => !window.matchMedia('(prefers-reduced-motion: reduce)').matches)
-  const [activeProject, setActiveProject] = useState(null)
+function App({ page }) {
+  const { lang, project, notFound } = page
   const [formStatus, setFormStatus] = useState('idle')
-  const caseDialogRef = useRef(null)
-  const caseCloseRef = useRef(null)
+  const [motionPaused, setMotionPaused] = useState(false)
   const submissionInProgressRef = useRef(false)
   const t = copy[lang]
   const withBase = (path) => `${import.meta.env.BASE_URL}${path.replace(/^\//, '')}`
+  const home = pagePath(lang)
+  const sectionRoot = project || notFound ? home : ''
 
   useEffect(() => {
-    if (!showIntroLoader) return undefined
-    const introTimer = window.setTimeout(() => setShowIntroLoader(false), 720)
-    return () => window.clearTimeout(introTimer)
-  }, [showIntroLoader])
-
-  useEffect(() => {
-    document.documentElement.lang = lang === 'sr' ? 'sr' : 'en'
-  }, [lang])
-
-  useEffect(() => {
-    if (!activeProject) return undefined
-    const previouslyFocused = document.activeElement
-    const onKeyDown = (event) => {
-      if (event.key === 'Escape') setActiveProject(null)
-      if (event.key !== 'Tab' || !caseDialogRef.current) return
-      const focusable = [...caseDialogRef.current.querySelectorAll('button, a[href], input, select, textarea, [tabindex]:not([tabindex="-1"])')]
-      if (!focusable.length) return
-      const first = focusable[0]
-      const last = focusable[focusable.length - 1]
-      if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus() }
-      if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus() }
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return
+    const revealDelays = new Map()
+    let initialObservation = true
+    const observer = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue
+        if (entry.target.hasAttribute('data-sequence')) {
+          entry.target.classList.add('is-sequencing')
+        } else if (!initialObservation) {
+          entry.target.style.setProperty('--reveal-delay', `${revealDelays.get(entry.target)}ms`)
+          entry.target.classList.add('is-revealed')
+        }
+        observer.unobserve(entry.target)
+      }
+      initialObservation = false
+    }, { threshold: 0.25 })
+    document.querySelectorAll('[data-sequence]').forEach(element => observer.observe(element))
+    const revealGroups = [
+      '.section-heading', '.project-list > .project-feature', '.service-row > .service-copy',
+      '.service-row > .interface-preview', '.process-list > li', '.agency-delivery',
+      '.about-copy', '.contact-copy', '.project-form', '.case-story > section', '.case-visual',
+    ]
+    for (const selector of revealGroups) {
+      document.querySelectorAll(selector).forEach((element, index) => {
+        revealDelays.set(element, (index % 4) * 70)
+        observer.observe(element)
+      })
     }
-    document.body.style.overflow = 'hidden'
-    window.addEventListener('keydown', onKeyDown)
-    window.requestAnimationFrame(() => caseCloseRef.current?.focus())
-    return () => { document.body.style.overflow = ''; window.removeEventListener('keydown', onKeyDown); previouslyFocused?.focus?.() }
-  }, [activeProject])
+    return () => observer.disconnect()
+  }, [page])
 
   const handleSubmit = async (event) => {
     event.preventDefault()
-    if (submissionInProgressRef.current) return
+    if (!inquiryAccessKey || submissionInProgressRef.current) return
     const form = event.currentTarget
+    for (const name of ['name', 'company', 'email', 'message', 'budget', 'timeline']) {
+      form.elements.namedItem(name).value = form.elements.namedItem(name).value.trim()
+    }
+    if (!form.reportValidity()) return
     const formData = new FormData(form)
-    formData.append('access_key', WEB3FORMS_ACCESS_KEY)
+    if (formData.has('botcheck')) return
+    formData.append('access_key', inquiryAccessKey)
     formData.append('subject', `SkaleDigitals inquiry from ${formData.get('name') || 'website visitor'}`)
     formData.append('from_name', formData.get('name') || 'SkaleDigitals website visitor')
     submissionInProgressRef.current = true
     setFormStatus('sending')
     try {
-      const response = await fetch('https://api.web3forms.com/submit', { method: 'POST', body: formData })
+      const response = await fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        headers: { Accept: 'application/json' },
+        body: formData,
+        signal: AbortSignal.timeout(15000),
+      })
       const result = await response.json()
-      if (!response.ok || !result.success) throw new Error(result.message || 'Submission failed')
+      if (!response.ok || result.success !== true) throw new Error('Submission failed')
       form.reset(); setFormStatus('success')
-    } catch (error) { console.error(error); setFormStatus('error') }
+    } catch { setFormStatus('error') }
     finally { submissionInProgressRef.current = false }
   }
 
-  const structuredData = { '@context': 'https://schema.org', '@type': 'ProfessionalService', '@id': `${SITE_URL}#business`, name: 'SkaleDigitals', description: SITE_DESCRIPTION, url: SITE_URL, email: 'skaledigitalss@gmail.com', image: `${SITE_URL}skaledigitals-social-preview.png`, founder: { '@type': 'Person', name: 'Nikola Skakavac', jobTitle: 'Software Engineer' }, sameAs: ['https://www.linkedin.com/in/nikolaskakavac/', 'https://github.com/nikolaskakavac', 'https://instagram.com/skaledigitals'], serviceType: ['Business websites', 'Web applications', 'Business systems', 'Workflow automation'] }
+  const structuredData = { '@context': 'https://schema.org', '@type': 'Organization', '@id': `${siteUrl}/#studio`, name: 'SkaleDigitals', description: siteDescription[lang], url: siteUrl + home, email: 'skaledigitalss@gmail.com', image: siteUrl + socialPreview[lang], sameAs: ['https://instagram.com/skaledigitals'] }
 
-  return <div className="site-shell" style={{ '--brand-sheet': `url("${withBase('brand/logo.png')}")` }}>
-    <AnimatePresence>{showIntroLoader && <Preloader />}</AnimatePresence>
-    <script type="application/ld+json">{JSON.stringify(structuredData)}</script>
-    <PremiumNavbar lang={lang.toUpperCase()} onLangChange={(next) => setLang(next.toLowerCase())} labels={t.nav} ctaLabel={t.hero.primary} />
-    <main lang={lang === 'sr' ? 'sr' : 'en'}>
-      <section className="studio-hero" id="top"><div className="shell hero-inner">
-        <span className="section-kicker">{t.hero.eyebrow}</span><h1>{t.hero.title}</h1><p className="hero-lede">{t.hero.body}</p>
-        <div className="hero-actions"><a className="button button-primary" href="#contact">{t.hero.primary}<HiArrowRight /></a><a className="button button-text" href="#work">{t.hero.secondary}</a></div>
-        <div className="capability-line">{t.hero.capabilities.map((item) => <span key={item}>{item}</span>)}</div>
-      </div></section>
-
-      <section className="section selected-work"><div className="shell">
-        <header className="section-heading" id="work"><span className="section-kicker">{t.work.eyebrow}</span><h2>{t.work.title}</h2><p>{t.work.body}</p></header>
-        <div className="project-list">{projects.map((project, index) => <article className={`project-feature project-${project.id} ${project.concept ? 'project-concept' : ''} ${index === 0 ? 'project-featured' : ''} ${index % 2 ? 'project-reverse' : ''}`} key={project.id}>
-          <button className="project-visual" type="button" onClick={() => setActiveProject(project)} aria-label={`${t.work.view}: ${project.title}`}>
-            {project.desktop ? <span className="browser-frame"><span className="browser-bar"><i></i><i></i><i></i></span><img src={withBase(project.desktop)} alt={`${project.title} ${lang === 'sr' ? 'prikaz za desktop' : 'desktop preview'}`} width={project.imageWidth} height={project.imageHeight} loading="lazy" decoding="async" /></span> : <span className="concept-preview concept-preview-nova" aria-hidden="true"><span className="concept-preview-meta">AI PRODUCT SYSTEM / 03</span><strong>NOVA</strong><span className="concept-preview-line" /><span className="concept-preview-detail">MARKETING · PRODUCT · WORKFLOW</span></span>}
-            {project.mobile && <span className="phone-frame"><img src={withBase(project.mobile)} alt={`${project.title} ${lang === 'sr' ? 'prikaz za telefon' : 'mobile preview'}`} loading="lazy" decoding="async" /></span>}
-          </button>
-          <div className="project-copy"><span className="project-index">0{index + 1}</span><span className="section-kicker">{project.eyebrow[lang]}</span><h3>{project.id === 'agentmasterclass' ? <>Agent<wbr />Masterclass</> : project.title}</h3><p>{project.summary[lang]}</p><div className="project-capabilities" aria-label={lang === 'sr' ? 'Mogućnosti sistema' : 'System capabilities'}>{project.capabilities[lang].map((item) => <span key={item}>{item}</span>)}</div><button className="project-link" type="button" onClick={() => setActiveProject(project)}>{t.work.view}<HiArrowRight /></button></div>
-        </article>)}</div>
-      </div></section>
-
-      <section className="section problems-section" id="problems" aria-labelledby="problems-title"><div className="shell">
-        <header className="section-heading compact-heading"><span className="section-kicker">{t.problems.eyebrow}</span><h2 id="problems-title">{t.problems.title}</h2></header>
-        <ol className="problem-list">{t.problems.items.map((item, index) => <li key={item}><span>0{index + 1}</span><p>{item}</p></li>)}</ol>
-        <p className="problems-closing">{t.problems.closing}</p>
-      </div></section>
-
-      <section className="section services-section"><div className="shell"><header className="section-heading compact-heading" id="services"><span className="section-kicker">{t.services.eyebrow}</span><h2>{t.services.title}</h2></header><div className="service-list">{t.services.items.map(([title, body], index) => {
-        const ServiceIcon = serviceIcons[index]
-        return <article className="service-row" key={title}><span>0{index + 1}</span><div className="service-title"><span className="service-icon" aria-hidden="true"><ServiceIcon /></span><h3>{title}</h3></div><p>{body}</p></article>
-      })}</div></div></section>
-
-      <section className="section engineering-section"><div className="shell engineering-inner"><div><span className="section-kicker">{t.statement.label}</span><h2>{t.statement.title}</h2></div><div className="engineering-copy"><p>{t.statement.body}</p><ul>{t.statement.points.map((point) => <li key={point}>{point}</li>)}</ul></div></div></section>
-
-      <section className="section process-section"><div className="shell"><header className="section-heading compact-heading" id="process"><span className="section-kicker">{t.process.eyebrow}</span><h2>{t.process.title}</h2></header><ol className="process-list">{t.process.steps.map(([title, body], index) => <li key={title}><span>0{index + 1}</span><div><h3>{title}</h3><p>{body}</p></div></li>)}</ol></div></section>
-
-      <section className="section about-section"><div className="shell about-inner" id="about"><div className="about-photo"><img src={withBase('nikola-contact.png')} alt={lang === 'sr' ? 'Nikola Skakavac, osnivač SkaleDigitalsa' : 'Nikola Skakavac, founder of SkaleDigitals'} loading="lazy" /><span>{t.about.direct}</span></div><div className="about-copy"><span className="section-kicker">{t.about.eyebrow}</span><h2>{t.about.title}</h2><p>{t.about.body}</p><p>{t.about.second}</p></div></div></section>
-
-      <section className="section proof-section" aria-labelledby="proof-title"><div className="shell"><header className="section-heading compact-heading"><span className="section-kicker">{t.proof.eyebrow}</span><h2 id="proof-title">{t.proof.title}</h2></header><div className="quote-grid">{testimonials.map((item) => <figure key={item.name}><blockquote>“{item[lang]}”</blockquote><figcaption><strong>{item.name}</strong><span>{item.company}</span></figcaption></figure>)}</div></div></section>
-
-      <section className="section contact-section"><div className="shell contact-inner" id="contact"><div className="contact-copy"><span className="section-kicker">{t.contact.eyebrow}</span><h2>{t.contact.title}</h2><p>{t.contact.body}</p><a className="button button-primary contact-call" href="#project-brief">{t.contact.call}<HiArrowRight /></a><a className="direct-email" href="mailto:skaledigitalss@gmail.com"><HiEnvelope />skaledigitalss@gmail.com</a></div><form className="project-form" id="project-brief" onSubmit={handleSubmit}><input className="honeypot" type="checkbox" name="botcheck" tabIndex="-1" autoComplete="off" /><label><span>{t.contact.name}</span><input name="name" type="text" required autoComplete="name" /></label><label><span>{t.contact.email}</span><input name="email" type="email" required autoComplete="email" /></label><label className="form-wide"><span>{t.contact.type}</span><select name="type" defaultValue="" required><option value="" disabled>—</option>{t.contact.types.map((item) => <option key={item}>{item}</option>)}</select></label><label className="form-wide"><span>{t.contact.details}</span><textarea name="message" rows="4" required /></label><button className="button button-primary form-submit" type="submit" disabled={formStatus === 'sending'}>{formStatus === 'sending' ? t.contact.sending : t.contact.send}<HiArrowRight /></button>{formStatus === 'success' && <p className="form-status success" role="status">{t.contact.success}</p>}{formStatus === 'error' && <p className="form-status error" role="alert">{t.contact.error}</p>}</form></div></section>
-    </main>
-
-    <footer className="site-footer"><div className="shell footer-inner"><div><a className="footer-brand" href="#top" aria-label={lang === 'sr' ? 'SkaleDigitals početna' : 'SkaleDigitals home'}><span className="footer-logo" aria-hidden="true" /></a><p>{t.footer}</p></div><nav aria-label={lang === 'sr' ? 'Navigacija u podnožju' : 'Footer navigation'}><a href="#work">{t.nav.work}</a><a href="#services">{t.nav.services}</a><a href="#process">{t.nav.process}</a><a href="#about">{t.nav.about}</a><a href="#contact">{t.nav.contact}</a></nav><div className="footer-socials"><a href="https://instagram.com/skaledigitals" target="_blank" rel="noreferrer">Instagram</a><a href="https://www.linkedin.com/in/nikolaskakavac/" target="_blank" rel="noreferrer">LinkedIn</a><a href="https://github.com/nikolaskakavac" target="_blank" rel="noreferrer">GitHub</a></div><span className="copyright">© 2026 SkaleDigitals</span></div></footer>
-
-    {activeProject && <div className="case-backdrop" role="presentation" onMouseDown={(event) => event.target === event.currentTarget && setActiveProject(null)}>
-      <section className={`case-dialog case-dialog-${activeProject.id} ${activeProject.concept ? 'case-dialog-concept' : ''}`} ref={caseDialogRef} role="dialog" aria-modal="true" aria-labelledby="case-title">
-        <button className="case-close" ref={caseCloseRef} type="button" autoFocus onClick={() => setActiveProject(null)} aria-label={lang === 'sr' ? 'Zatvori' : 'Close'}><HiXMark /></button>
-        <div className="case-image">{activeProject.desktop ? <img src={withBase(activeProject.desktop)} alt={`${activeProject.title} ${lang === 'sr' ? 'desktop stranica' : 'desktop page'}`} width={activeProject.imageWidth} height={activeProject.imageHeight} /> : <div className="concept-preview concept-preview-nova" aria-hidden="true"><span className="concept-preview-meta">AI PRODUCT SYSTEM / 03</span><strong>NOVA</strong><span className="concept-preview-line" /><span className="concept-preview-detail">MARKETING · PRODUCT · WORKFLOW</span></div>}</div>
-        <div className="case-content">
-          <span className="section-kicker">{activeProject.eyebrow[lang]}</span><h2 id="case-title">{activeProject.id === 'agentmasterclass' ? <>Agent<wbr />Masterclass</> : activeProject.title}</h2>
-          <div className={`case-story ${activeProject.engineering ? '' : 'case-story-compact'}`}>
-            <div><span>{t.case.problem}</span><p>{activeProject.challenge[lang]}</p></div>
-            <div><span>{t.case.system}</span><p>{activeProject.solution[lang]}</p></div>
-            {activeProject.engineering && <div><span>{t.case.engineering}</span><p>{activeProject.engineering[lang]}</p></div>}
+  return <div className="site-shell" data-motion-paused={motionPaused || undefined} style={{ '--brand-mark': `url("${withBase('brand/sd-monogram.png')}")` }}>
+    {!project && !notFound && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replace(/</g, '\\u003c') }} />}
+    <a className="skip-link" href="#main-content">{lang === 'sr' ? 'Pređi na sadržaj' : 'Skip to content'}</a>
+    <PremiumNavbar lang={lang} project={project} home={home} sectionRoot={sectionRoot} labels={t.nav} />
+    {project ? <CaseStudy project={project} lang={lang} t={t} home={home} asset={withBase} /> : notFound ? (
+      <main className="case-page" id="main-content" tabIndex={-1}><div className="shell case-layout">
+        <h1>{lang === 'sr' ? 'Stranica nije pronađena.' : 'Page not found.'}</h1>
+        <a className="case-back" href={home}>{lang === 'sr' ? 'Na početnu' : 'Back to home'}</a>
+      </div></main>
+    ) : <main id="main-content" tabIndex={-1}>
+      <section className="studio-hero" id="top" aria-labelledby="hero-title">
+        <div className="shell hero-inner">
+          <div className="hero-copy">
+            <p className="hero-kicker">{t.hero.eyebrow}</p>
+            <h1 id="hero-title"><span>{t.hero.title[0]}</span>{' '}<span>{t.hero.title[1]}</span></h1>
+            <div className="hero-intro">
+              <p className="hero-lede">{t.hero.body}</p>
+              <div className="hero-actions">
+                <a className="hero-contact" href="#contact">{t.hero.primary}<HiChevronRight aria-hidden="true" /></a>
+                <a className="hero-work" href="#work">{t.hero.secondary}</a>
+              </div>
+            </div>
           </div>
-          {activeProject.detailImage && <figure className="case-detail-visual"><figcaption>{activeProject.detailCaption[lang]}</figcaption><img src={withBase(activeProject.detailImage)} alt={`${activeProject.title}: ${activeProject.detailCaption[lang]}`} loading="lazy" /></figure>}
-          <div className="customer-flow"><span>{t.case.flow}</span><ol>{activeProject.flow[lang].map((step) => <li key={step}>{step}</li>)}</ol></div>
-          {(activeProject.stack || activeProject.url) && <div className="case-footer">
-            {activeProject.stack && <div className="case-technology"><span>{t.case.technology}</span><div className="project-stack">{activeProject.stack.map((item) => <span key={item}>{item}</span>)}</div></div>}
-            {activeProject.url && <a className="button button-primary" href={activeProject.url} target="_blank" rel="noreferrer">{lang === 'sr' ? 'Otvori projekat' : 'Open live project'}<HiArrowTopRightOnSquare /></a>}
+        </div>
+      </section>
+
+      <ArbexProof lang={lang} motionPaused={motionPaused} onToggleMotion={() => setMotionPaused(value => !value)} />
+
+      <section className="section selected-work" id="work" aria-labelledby="work-title">
+        <div className="shell">
+          <header className="section-heading"><h2 id="work-title">{lang === 'sr' ? 'Klijentski projekti' : 'Selected client work'}</h2></header>
+          {portfolioGroups.filter(([group]) => group === 'client').map(([group, entries]) => <ProjectGroup key={group} {...{ group, entries, lang, t, withBase, motionPaused }} />)}
+        </div>
+      </section>
+
+      <section className="section services-section" id="services" aria-labelledby="services-title">
+        <div className="shell services-inner">
+          <header className="section-heading" id="problems">
+            <h2 id="services-title">{t.services.title}</h2>
+            <p>{t.services.body}</p>
+          </header>
+        </div>
+        <ServiceShowcases items={t.services.items} lang={lang} motionPaused={motionPaused} />
+      </section>
+
+      <section className="section systems-section" aria-labelledby="systems-title">
+        <div className="shell">
+          <header className="section-heading"><h2 id="systems-title">{t.systems.title}</h2><p>{t.systems.body}</p></header>
+          <ConnectedWorkflow steps={t.systems.steps} lang={lang} />
+        </div>
+      </section>
+
+      <TechStackStrip lang={lang} motionPaused={motionPaused} onToggleMotion={() => setMotionPaused(value => !value)} />
+
+      <section className="section engineering-lab" id="engineering-lab" aria-label={t.groups.lab}>
+        <div className="shell lab-inner">
+          <pre className="lab-code" aria-hidden="true">{`const [conversationItems, documentItems] = await Promise.all([\n  getConversations(),\n  getDocuments()\n])`}</pre>
+          {portfolioGroups.filter(([group]) => group !== 'client').map(([group, entries]) => <ProjectGroup key={group} {...{ group, entries, lang, t, withBase, motionPaused }} />)}
+        </div>
+      </section>
+
+      <section className="section partners-section" id="partners" aria-labelledby="partners-title">
+        <div className="shell contact-inner">
+          <header className="section-heading">
+            <h2 id="partners-title">{t.partners.title}</h2>
+            <p>{t.partners.body}</p>
+            <p>{t.partners.detail}</p>
+          </header>
+          <div className="contact-copy partner-handoff">
+            <AgencyHandoff lang={lang} />
+            <div className="partner-actions">
+              <a className="button button-primary" href={inquiryAccessKey ? '#contact' : 'mailto:skaledigitalss@gmail.com?subject=SkaleDigitals%20agency%20partnership'} onClick={() => {
+                const field = document.getElementById('project-brief')?.elements.namedItem('type')
+                if (field) field.value = 'agency'
+              }}>{t.partners.cta}<HiChevronRight aria-hidden="true" /></a>
+              <a className="case-back" href="#work">{t.hero.secondary}</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="section process-section" id="process" aria-labelledby="process-title">
+        <div className="shell process-inner">
+          <header className="section-heading">
+            <h2 id="process-title">{t.process.title}</h2>
+          </header>
+          <ol className="process-list">
+            {t.process.steps.map(([title, body], index) => (
+              <li key={title}>
+                <span className="process-step" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
+                <div><h3>{title}</h3><p>{body}</p></div>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      <section className="section about-section" id="about" aria-labelledby="about-title">
+        <div className="shell about-inner">
+          <div className="about-identity" aria-hidden="true"><span className="brand-symbol" /></div>
+          <div className="about-copy">
+            <p className="section-kicker">{t.about.eyebrow}</p>
+            <h2 id="about-title">{t.about.title}</h2>
+            <p>{t.about.body}</p>
+            <p>{t.about.second}</p>
+            <dl className="studio-stack">
+              <div><dt>Frontend</dt><dd>React · TypeScript · Next.js</dd></div>
+              <div><dt>Backend</dt><dd>ASP.NET Core · Node.js · Express</dd></div>
+              <div><dt>{lang === 'sr' ? 'Podaci i infrastruktura' : 'Data and infrastructure'}</dt><dd>PostgreSQL · MongoDB · Redis · Docker</dd></div>
+              <div><dt>{lang === 'sr' ? 'Plaćanja i AI' : 'Payments and AI'}</dt><dd>Stripe · NOWPayments · pgvector · RAG</dd></div>
+            </dl>
+          </div>
+        </div>
+      </section>
+
+      <section className="section contact-section" id="contact" aria-labelledby="contact-title">
+        <div className="shell contact-inner">
+          <div className="contact-copy">
+            <p className="section-kicker">{t.contact.eyebrow}</p>
+            <h2 id="contact-title">{t.contact.title}</h2>
+            <p>{t.contact.body}</p>
+            <p>{lang === 'sr' ? 'Za digitalne i marketinške agencije dostupan je i razvoj pod vašim brendom.' : 'We also work with digital and marketing agencies as a white-label development partner.'}</p>
+            <a className="direct-email" href="mailto:skaledigitalss@gmail.com"><HiEnvelope aria-hidden="true" />skaledigitalss@gmail.com</a>
+            <a className="case-back" href="#partners">{t.partners.cta}</a>
+          </div>
+          {inquiryAccessKey && <form className="project-form" id="project-brief" method="post" onSubmit={handleSubmit}>
+            <input type="checkbox" name="botcheck" hidden autoComplete="off" />
+            <label><span>{t.contact.name}</span><input name="name" type="text" required autoComplete="name" maxLength="120" /></label>
+            <label><span>{t.contact.email}</span><input name="email" type="email" required autoComplete="email" maxLength="254" /></label>
+            <label className="form-wide"><span>{lang === 'sr' ? 'Firma (opciono)' : 'Company (optional)'}</span><input name="company" autoComplete="organization" maxLength="150" /></label>
+            <label className="form-wide">
+              <span>{t.contact.type}</span>
+              <select name="type" defaultValue="" required>
+                <option value="" disabled>{t.contact.choose}</option>
+                {t.contact.types.map((item) => <option key={item}>{item}</option>)}
+                <option value="agency">{lang === 'sr' ? 'Saradnja sa agencijom' : 'Agency or white-label work'}</option>
+              </select>
+            </label>
+            <label className="form-wide"><span>{t.contact.details}</span><textarea name="message" rows="4" required maxLength="5000" /></label>
+            <label><span>{lang === 'sr' ? 'Okvirni budžet (opciono)' : 'Approximate budget (optional)'}</span><input name="budget" type="text" maxLength="100" /></label>
+            <label><span>{lang === 'sr' ? 'Željeni rok (opciono)' : 'Preferred timeline (optional)'}</span><input name="timeline" type="text" maxLength="100" /></label>
+            <button className="button button-primary form-submit" type="submit" disabled={formStatus === 'sending'}>
+              {formStatus === 'sending' ? t.contact.sending : t.contact.send}<HiChevronRight aria-hidden="true" />
+            </button>
+            <p className={`form-status ${formStatus}`} role="status">
+              {formStatus === 'sending' && t.contact.sending}
+              {formStatus === 'success' && t.contact.success}
+              {formStatus === 'error' && t.contact.error}
+            </p>
+          </form>}
+          {!inquiryAccessKey && <div className="email-brief">
+            <h3>{lang === 'sr' ? 'Šta da uključite u upit' : 'What to include in your brief'}</h3>
+            <ul>{(lang === 'sr' ? ['Šta želite da izradite ili unaprijedite', 'Koje alate već koristite', 'Okvirni budžet i rok, ako ih znate'] : ['What you want to build or improve', 'The tools you already use', 'Approximate budget and timeline, if you know them']).map((item) => <li key={item}>{item}</li>)}</ul>
+            <a className="button button-primary" href="mailto:skaledigitalss@gmail.com">{lang === 'sr' ? 'Napišite imejl' : 'Write an email'}<HiChevronRight aria-hidden="true" /></a>
           </div>}
         </div>
       </section>
-    </div>}
+    </main>}
+
+    <footer className="site-footer">
+      <div className="shell footer-inner">
+        <div className="footer-top">
+          <p>{t.footer}</p>
+          <nav aria-label={lang === 'sr' ? 'Navigacija u podnožju' : 'Footer navigation'}>
+            <a href={`${sectionRoot}#work`}>{t.nav.work}</a><a href={`${sectionRoot}#services`}>{t.nav.services}</a><a href={`${sectionRoot}#process`}>{t.nav.process}</a><a href={`${sectionRoot}#about`}>{t.nav.about}</a><a href={`${sectionRoot}#contact`}>{t.nav.contact}</a>
+          </nav>
+          <div className="footer-socials">
+            <a href="https://instagram.com/skaledigitals" target="_blank" rel="noreferrer">Instagram</a>
+            <a href="https://www.linkedin.com/in/nikolaskakavac" target="_blank" rel="noreferrer">LinkedIn</a>
+            <a href="https://github.com/nikolaskakavac" target="_blank" rel="noreferrer">GitHub</a>
+          </div>
+        </div>
+        <a className="footer-brand" href={`${sectionRoot}#top`} aria-label={lang === 'sr' ? 'SkaleDigitals početna' : 'SkaleDigitals home'}>SkaleDigitals</a>
+        <p className="copyright">© 2026 SkaleDigitals</p>
+      </div>
+    </footer>
+
   </div>
 }
 
