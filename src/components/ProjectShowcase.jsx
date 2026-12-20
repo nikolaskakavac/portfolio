@@ -42,6 +42,6 @@ export default function ProjectShowcase({ project, lang, labels, asset, motionPa
       </video> : <img className="showcase-desktop" src={asset(poster)} alt={`${project.title}, ${labels.desktop}`} width={width} height={height} loading="lazy" decoding="async" />}
       {paired && <img className="showcase-mobile" src={asset(project.detailImage)} alt={`${project.title}, ${project.detailCaption[lang]}`} width={project.detailWidth} height={project.detailHeight} loading="lazy" decoding="async" />}
     </div>
-    {recording !== undefined && <p className="project-media-status">{hasRecording ? (lang === 'sr' ? 'Snimak interfejsa' : 'Interface recording') : (lang === 'sr' ? 'Statični prikaz · snimak u pripremi' : 'Still preview · recording pending')}</p>}
+    {hasRecording && <p className="project-media-status">{lang === 'sr' ? 'Snimak interfejsa' : 'Interface recording'}</p>}
   </div>
 }

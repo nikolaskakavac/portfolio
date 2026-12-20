@@ -20,7 +20,6 @@
 .service-copy .project-link { margin-top: 8px; color: var(--accent-light); font-size: .91rem; text-decoration: none; }
 .service-copy .project-link:hover { text-decoration: underline; }
 .service-row .service-artwork { min-height: 0; }
-.service-row .interface-preview figcaption { color: var(--muted); }
 
 @media (max-width: 960px) {
   .service-row, .service-payments .service-row, .service-shop .service-row { grid-template-columns: minmax(0, 1fr); gap: 26px; }
@@ -35,8 +34,10 @@
   .service-ai::before { top: -10px; height: 10px; }
 }
 
-.connected-workflow { margin: 0; content-visibility: auto; contain-intrinsic-block-size: auto 650px; overflow-clip-margin: 24px; }
-.connected-workflow figcaption { margin-bottom: 12px; color: var(--hero-muted); font-size: .83rem; }
+.connected-workflow { margin: 0; }
+@media (min-width: 961px) {
+  .connected-workflow { content-visibility: auto; contain-intrinsic-block-size: auto 650px; overflow-clip-margin: 24px; }
+}
 .workflow-layout { display: grid; grid-template-columns: minmax(0, .82fr) minmax(0, 1.18fr); background: var(--surface-soft); }
 .workflow-booking { display: flex; flex-direction: column; min-width: 0; padding: clamp(24px, 3.5vw, 54px); background: var(--bg); color: var(--text); }
 .workflow-booking-header { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 16px; margin-bottom: clamp(24px, 4vw, 50px); padding-bottom: 15px; border-bottom: 1px solid #50535c; font-size: .84rem; }
@@ -68,7 +69,6 @@
 .studio-stack dd { margin: 4px 0 0; color: var(--hero-muted); font-size: .87rem; line-height: 1.45; }
 .email-brief { display: grid; justify-items: start; gap: 12px; }
 .email-brief ul { padding-left: 18px; margin: 0; line-height: 1.6; }
-.project-copy .project-screenshot-note { font-size: .83rem; }
 .case-payment-flow { margin-block: 0; }
 
 @media (max-width: 650px) {
@@ -76,7 +76,6 @@
 }
 
 @media (max-width: 768px) {
-  .connected-workflow { contain-intrinsic-block-size: auto 940px; }
   .studio-stack { gap: var(--mobile-component); }
   .service-copy, .email-brief { gap: var(--mobile-text); }
   .workflow-layout { grid-template-columns: minmax(0, 1fr); }

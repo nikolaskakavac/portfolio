@@ -12,7 +12,6 @@ const furnitureCatalog = import.meta.env.BASE_URL + 'services/furniture-catalog.
 
 const content = {
   en: {
-    caption: 'Illustrative interface · sample data',
     operations: {
       workspace: 'Operations', menu: ['Overview', 'Customers', 'Schedule', 'Reports'], today: 'This week',
       heading: 'Business overview', overview: 'Weekly appointments', active: 'Open enquiries',
@@ -43,7 +42,6 @@ const content = {
     },
   },
   sr: {
-    caption: 'Ilustracija interfejsa · primjeri podataka',
     operations: {
       workspace: 'Poslovanje', menu: ['Pregled', 'Klijenti', 'Raspored', 'Izvještaji'], today: 'Ove sedmice',
       heading: 'Pregled poslovanja', overview: 'Sedmični termini', active: 'Otvoreni upiti',
@@ -194,8 +192,7 @@ const previews = {
 
 export default function ServiceIllustration({ kind, lang, motionPaused }) {
   const [Preview, key] = previews[kind]
-  return <figure className={`interface-preview interface-${kind}`}>
+  return <figure className={`interface-preview interface-${kind}`} aria-label={lang === 'sr' ? 'Koncept interfejsa' : 'Interface concept'}>
     <div className="service-artwork"><Preview copy={content[lang][key]} motionPaused={motionPaused} /></div>
-    <figcaption>{content[lang].caption}</figcaption>
   </figure>
 }

@@ -49,8 +49,7 @@ export function ConnectedWorkflow({ steps, lang }) {
   const sr = lang === 'sr'
   const events = examples[lang].workflow
 
-  return <figure className="connected-workflow">
-    <figcaption>{sr ? 'Primjer jedne rezervacije · izmišljeni podaci' : 'One example booking · sample data'}</figcaption>
+  return <figure className="connected-workflow" aria-label={sr ? 'Tok jedne rezervacije' : 'Booking workflow example'}>
     <div className="workflow-layout">
       <div className="workflow-booking">
         <div className="workflow-booking-header">

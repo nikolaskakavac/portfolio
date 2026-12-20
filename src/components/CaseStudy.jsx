@@ -8,8 +8,8 @@ export default function CaseStudy({ project, lang, t, home, asset }) {
   const media = [
     { path: project.mobile, width: project.mobileWidth, height: project.mobileHeight, caption: t.work.mobile },
     { path: project.detailImage, width: project.detailWidth, height: project.detailHeight, caption: project.detailCaption?.[lang] },
-    ...(project.id === 'arbexfund' ? [{ path: 'work/arbex-original-dashboard-mobile.jpg', width: 390, height: 844, caption: isSerbian ? 'Demo korisničkog naloga' : 'Sample customer account' }] : []),
-    ...(project.id === 'cogniva' ? [{ path: 'work/cogniva-chat-mobile.jpg', width: 390, height: 844, caption: isSerbian ? 'Demonstracioni razgovor' : 'Sample conversation' }] : []),
+    ...(project.id === 'arbexfund' ? [{ path: 'work/arbex-original-dashboard-mobile.jpg', width: 390, height: 844, caption: isSerbian ? 'Korisnički nalog' : 'Customer account' }] : []),
+    ...(project.id === 'cogniva' ? [{ path: 'work/cogniva-chat-mobile.jpg', width: 390, height: 844, caption: isSerbian ? 'Razgovor sa dokumentima' : 'Document conversation' }] : []),
     ...(project.id === 'tournament-ticketing' ? [{ path: 'work/tournament-ticket-mobile.jpg', width: 390, height: 844, caption: isSerbian ? 'Izbor ulaznica' : 'Ticket selection' }] : []),
   ].filter(({ path }) => path)
 
@@ -40,8 +40,8 @@ export default function CaseStudy({ project, lang, t, home, asset }) {
           {project.screenshotNote && <figcaption className="case-screenshot-note">{project.screenshotNote[lang]}</figcaption>}
         </figure>}
         {project.id === 'tournament-ticketing' && <figure className="case-visual">
-          <img src={asset('work/tournament-ticket-desktop.jpg')} alt={isSerbian ? 'Demonstracioni izbor ulaznica' : 'Sample ticket selection'} width={1440} height={960} loading="lazy" decoding="async" />
-          <figcaption className="case-screenshot-note">{isSerbian ? 'Originalni obrazac za kupovinu sa izmišljenim utakmicama.' : 'Original purchase form with fictional matches.'}</figcaption>
+          <img src={asset('work/tournament-ticket-desktop.jpg')} alt={isSerbian ? 'Izbor ulaznica' : 'Ticket selection'} width={1440} height={960} loading="lazy" decoding="async" />
+          <figcaption className="case-screenshot-note">{isSerbian ? 'Interfejs za kupovinu ulaznica' : 'Ticket purchase interface'}</figcaption>
         </figure>}
         {project.presentation && <section className="case-presentation" aria-labelledby="presentation-title">
           <header>

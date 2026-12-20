@@ -20,7 +20,7 @@ const copy = {
     groups: { client: 'Featured client work', lab: 'Engineering Lab', additional: 'Additional selected work' },
     partners: { title: 'Development for agencies', body: 'Engineering support for a defined project or an ongoing collaboration. We build frontends, full-stack applications and APIs for agencies in the Balkans and abroad.', detail: 'We agree on scope, handoff, testing and documentation up front. White-label delivery and confidentiality can be agreed for each engagement.', cta: 'Discuss an agency partnership' },
     work: { title: 'Selected work', view: 'View case study', desktop: 'desktop preview', mobile: 'mobile preview' },
-    services: { title: 'What we build', body: 'Make sales easier, manage daily operations or connect the tools you already use.', scope: 'The interface examples below show what these services can look like.', items: [
+    services: { title: 'What we build', body: 'Make sales easier, manage daily operations or connect the tools you already use.', scope: 'Explore four interface concepts.', items: [
       ['Websites & E-commerce', 'Make it easier for customers to understand your offer, book an appointment or buy online.', 'Web design and development · Landing pages · Online stores · Booking'],
       ['Custom Software & Business Systems', 'Manage customers, appointments and daily operations in one place, or turn a product idea into a working first version.', 'Custom CRM · Internal tools · Dashboards · Client portals · SaaS and MVP development'],
       ['AI & Workflow Automation', 'Reduce repetitive admin work by routing enquiries, extracting data from documents or adding an assistant to an existing app.', 'AI integration · AI assistants · Document retrieval · Workflow automation'],
@@ -41,7 +41,7 @@ const copy = {
     groups: { client: 'Izdvojeni klijentski projekti', lab: 'Inženjerski projekti', additional: 'Ostali izdvojeni radovi' },
     partners: { title: 'Razvoj za digitalne agencije', body: 'Podrška za jedan projekat ili dugoročniju saradnju. Za agencije iz regiona i inostranstva razvijamo korisničke interfejse, kompletne aplikacije i API-je.', detail: 'Unaprijed dogovaramo obim posla, predaju, testiranje i dokumentaciju. Rad pod vašim brendom i povjerljivost uređujemo dogovorom.', cta: 'Razgovarajmo o saradnji' },
     work: { title: 'Izdvojeni projekti', view: 'Pogledajte projekat', desktop: 'prikaz na računaru', mobile: 'prikaz na telefonu' },
-    services: { title: 'Šta izrađujemo', body: 'Olakšajte prodaju i svakodnevni rad ili povežite alate koje već koristite.', scope: 'Primjeri interfejsa ispod prikazuju kako ova rješenja mogu izgledati.', items: [
+    services: { title: 'Šta izrađujemo', body: 'Olakšajte prodaju i svakodnevni rad ili povežite alate koje već koristite.', scope: 'Pogledajte kako takva rješenja mogu izgledati.', items: [
       ['Sajtovi i online prodavnice', 'Pomozite kupcima da brzo razumiju ponudu, rezervišu termin ili kupe proizvod preko sajta.', 'Dizajn i izrada sajtova · Stranice za kampanje · Online prodavnice · Rezervacije'],
       ['Softver po mjeri', 'Vodite klijente, termine i svakodnevne poslove na jednom mjestu ili razvijte prvu verziju novog proizvoda.', 'CRM · Interni alati · Poslovni pregledi · Portali za klijente · Aplikacije na pretplatu'],
       ['AI i automatizacija', 'Smanjite ručni rad: automatski proslijedite upite, preuzmite podatke iz dokumenata ili dodajte AI asistenta postojećoj aplikaciji.', 'Ugradnja AI funkcija · Asistenti i agenti za zadatke · Obrada dokumenata · Automatizacija poslovnih procesa'],
@@ -69,7 +69,6 @@ function ProjectGroup({ group, entries, lang, t, withBase, motionPaused }) {
             <h4>{project.title}</h4>
             <p className="project-classification">{[projectLabel(project, lang), project.eyebrow[lang]].filter(Boolean).join(' · ')}</p>
             <p>{(project.previewSummary || project.summary)[lang]}</p>
-            {(project.showcaseNote || project.screenshotNote) && <p className="project-screenshot-note">{(project.id === 'arbexfund' ? project.screenshotNote : project.showcaseNote || project.screenshotNote)[lang]}</p>}
             <span className="project-link">{t.work.view}<HiChevronRight aria-hidden="true" /></span>
           </div>
         </a>
@@ -106,7 +105,7 @@ function App({ page }) {
       initialObservation = false
     }, { threshold: 0.25 })
     document.querySelectorAll('[data-sequence]').forEach(element => observer.observe(element))
-    const revealGroups = [
+    const revealGroups = window.matchMedia('(max-width: 960px)').matches ? [] : [
       '.section-heading', '.project-list > .project-feature', '.service-row > .service-copy',
       '.service-row > .interface-preview', '.process-list > li', '.agency-delivery',
       '.about-copy', '.contact-copy', '.project-form', '.case-story > section', '.case-visual',
@@ -190,7 +189,7 @@ function App({ page }) {
         <div className="shell services-inner">
           <header className="section-heading" id="problems">
             <h2 id="services-title">{t.services.title}</h2>
-            <p>{t.services.body}</p>
+            <p>{t.services.body} {t.services.scope}</p>
           </header>
         </div>
         <ServiceShowcases items={t.services.items} lang={lang} motionPaused={motionPaused} />

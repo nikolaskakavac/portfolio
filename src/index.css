@@ -158,9 +158,8 @@ button, input, select, textarea { border: 0; }
 .project-preview .project-copy { display: flex; flex-direction: column; gap: 8px; align-items: flex-start; }
 .project-preview .project-copy h4 { margin: 0; overflow-wrap: anywhere; }
 .project-preview .project-copy > p { max-width: 62ch; }
-.project-preview .project-classification, .project-preview .project-screenshot-note { font-size: .8rem; line-height: 1.45; }
+.project-preview .project-classification { font-size: .8rem; line-height: 1.45; }
 .project-preview .project-classification { font-family: var(--mono); color: var(--accent-light); }
-.project-preview .project-screenshot-note { color: var(--muted); }
 .selected-work .portfolio-group > h3 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .project-preview .project-link { margin-top: auto; text-decoration: none; }
 .project-preview:hover .project-link { color: var(--hero-blue-ink); text-decoration: underline; }
@@ -326,6 +325,7 @@ button, input, select, textarea { border: 0; }
 }
 
 @media (max-width: 960px) {
+  .is-revealed { animation: none; }
   .nav-inner { height: 68px; gap: 8px; }
   .nav-cta-desktop { display: none; }
   .menu-toggle { display: inline-flex; }
