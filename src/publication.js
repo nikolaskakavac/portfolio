@@ -4,6 +4,8 @@ export const releaseWorkFiles = [
   'agentmasterclass-mobile.webp',
   'agentmasterclass-program-mobile.webp',
   'arbexpc.png',
+  'arbex-plan.webp',
+  'arbex-plan-640.webp',
   'arbexmob.png',
   'arbex-original-dashboard-desktop.jpg',
   'arbex-original-dashboard-mobile.jpg',

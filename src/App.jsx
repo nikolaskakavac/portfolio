@@ -1,16 +1,19 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useState } from 'react'
 import { HiChevronRight, HiEnvelope } from 'react-icons/hi2'
 import CaseStudy from './components/CaseStudy'
 import ArbexProof from './components/ArbexProof'
 import PremiumNavbar from './components/PremiumNavbar'
 import ProjectShowcase from './components/ProjectShowcase'
 import TechStackStrip from './components/TechStackStrip'
+import InquiryForm from './components/InquiryForm'
 import { AgencyHandoff, ConnectedWorkflow, ServiceShowcases } from './components/StudioShowcase'
 import { portfolioGroups, projectLabel } from './projects.js'
+import { approvedEngineeringProjects } from './engineering-projects.js'
 import { pagePath, siteDescription, siteUrl, socialPreview } from './site.js'
 import './index.css'
 
 const inquiryAccessKey = import.meta.env.VITE_WEB3FORMS_ACCESS_KEY?.trim()
+const heroProject = approvedEngineeringProjects.find(project => project.id === 'arbexfund')
 
 
 const copy = {
@@ -31,7 +34,22 @@ const copy = {
     ] },
     process: { title: 'From first call to launch', steps: [['Discovery', 'We agree on the problem and who will use the solution.'], ['Proposal', 'We clarify the scope, budget and schedule.'], ['Design and build', 'You review the key screens and workflows as we build them.'], ['Test and launch', 'We test the main tasks, publish the work and show you how to use it.'], ['After launch', 'We agree on support and which improvements to tackle next.']] },
     about: { eyebrow: 'About the studio', title: 'Independent by design.', body: 'SkaleDigitals is an independent studio for software development and digital solutions. We take projects from the first brief through design, development and launch.', second: 'We agree on what the project needs to do, explain technical decisions in plain language and show you how to use what we build.' },
-    contact: { eyebrow: 'Contact', title: 'Tell us what you need.', body: 'Tell us what you want to improve, what tools you use today and where you need help. You can also email the studio directly.', name: 'Name', email: 'Email', type: 'Project type', choose: 'Choose a project type', details: 'Tell us about the project', send: 'Send project brief', sending: 'Sending…', success: 'Thanks. Your project brief was sent successfully.', error: 'The message could not be sent. Please try again or email skaledigitalss@gmail.com.', types: ['Website or online store', 'Custom software', 'AI or automation', 'Systems or integrations', 'Redesign', 'Not sure yet'] },
+    contact: {
+      eyebrow: 'Contact', title: 'Tell us what you need.',
+      body: 'Tell us what you want to improve, what tools you use today and where you need help. You can also email the studio directly.',
+      name: 'Name', email: 'Email', company: 'Company (optional)', type: 'What do you need?', details: 'Message',
+      placeholder: 'What do you want to build or improve? What tools do you use today?',
+      budget: 'Budget (optional)', timeline: 'Timeline (optional)', send: 'Send inquiry', sending: 'Sending…',
+      assurance: 'No obligation. We usually reply within 24 hours.',
+      success: 'Thanks — your message is on its way.',
+      error: 'Your message could not be sent. Please try again or email',
+      nextTitle: 'What happens next',
+      nextSteps: ['We read your message and aim to reply within 24 hours.', 'A short call to clarify your goals and scope.', 'A written proposal with a fixed scope, price and timeline.'],
+      types: [['Custom software', 'Custom software'], ['Payments & integrations', 'Payments & integrations'], ['AI & automation', 'AI & automation'], ['Website or online store', 'Website or online store'], ['agency', 'Agency / white-label'], ['Not sure yet', 'Not sure yet']],
+      budgets: [['Under €1k', 'Under €1k'], ['€1–3k', '€1–3k'], ['€3–10k', '€3–10k'], ['€10k+', '€10k+'], ['Not sure', 'Not sure']],
+      timelines: [['As soon as possible', 'As soon as possible'], ['1–3 months', '1–3 months'], ['Flexible', 'Flexible']],
+      validation: { name: 'Please enter your name.', email: 'Please enter your email.', invalidEmail: 'Please enter a valid email address.', type: 'Please choose what you need.', message: 'Please tell us a little about your project.' },
+    },
     case: { problem: 'Business problem', system: 'System', flow: 'Customer flow', engineering: 'Engineering', technology: 'Technology', capabilities: 'Project features' },
     footer: 'Independent software development studio',
   },
@@ -52,7 +70,22 @@ const copy = {
     ] },
     process: { title: 'Od prvog razgovora do objave', steps: [['Razgovor', 'Dogovaramo koji problem rješavamo i ko će koristiti rješenje.'], ['Ponuda', 'Utvrđujemo obim posla, budžet i rokove.'], ['Dizajn i izrada', 'Tokom izrade zajedno pregledamo ključne ekrane i korake.'], ['Provjera i objava', 'Testiramo glavne zadatke, objavljujemo projekat i pokazujemo vam kako se koristi.'], ['Poslije objave', 'Dogovaramo podršku i naredna unapređenja.']] },
     about: { eyebrow: 'O studiju', title: 'Nezavisan studio.', body: 'SkaleDigitals razvija softver i digitalna rješenja za poslovanje. Vodimo projekat od prvog razgovora do dizajna, izrade i objave.', second: 'Dogovaramo šta vam je potrebno, tehničke odluke objašnjavamo jednostavno i pokazujemo vam kako da koristite rješenje nakon objave.' },
-    contact: { eyebrow: 'Kontakt', title: 'Recite nam šta vam treba.', body: 'Opišite šta želite da unaprijedite, koje alate već koristite i gdje vam treba pomoć. Možete nam pisati i direktno na imejl.', name: 'Ime', email: 'Imejl', type: 'Vrsta projekta', choose: 'Izaberite vrstu projekta', details: 'Opišite projekat', send: 'Pošaljite upit', sending: 'Šalje se…', success: 'Hvala. Vaš upit je uspješno poslat.', error: 'Poruka nije poslata. Pokušajte ponovo ili pišite na skaledigitalss@gmail.com.', types: ['Sajt ili online prodavnica', 'Softver po mjeri', 'AI ili automatizacija', 'Sistemi ili integracije', 'Redizajn', 'Još nisam siguran'] },
+    contact: {
+      eyebrow: 'Kontakt', title: 'Recite nam šta vam treba.',
+      body: 'Opišite šta želite da unaprijedite, koje alate već koristite i gdje vam treba pomoć. Možete nam pisati i direktno na imejl.',
+      name: 'Ime', email: 'Imejl', company: 'Firma (opciono)', type: 'Šta vam je potrebno?', details: 'Poruka',
+      placeholder: 'Šta želite da izradite ili unaprijedite? Koje alate već koristite?',
+      budget: 'Budžet (opciono)', timeline: 'Rok (opciono)', send: 'Pošaljite upit', sending: 'Šalje se…',
+      assurance: 'Bez obaveze. Obično odgovaramo u roku od 24 sata.',
+      success: 'Hvala! Vaša poruka je poslata.',
+      error: 'Poruka nije poslata. Pokušajte ponovo ili nam pišite na',
+      nextTitle: 'Šta slijedi?',
+      nextSteps: ['Pročitaćemo upit i nastojati da odgovorimo u roku od 24 sata.', 'Kratak razgovor da utvrdimo ciljeve i obim posla.', 'Pisana ponuda sa definisanim obimom, cijenom i rokom.'],
+      types: [['Custom software', 'Softver po mjeri'], ['Payments & integrations', 'Plaćanja i integracije'], ['AI & automation', 'AI i automatizacija'], ['Website or online store', 'Sajt ili online prodavnica'], ['agency', 'Saradnja sa agencijom'], ['Not sure yet', 'Još niste sigurni']],
+      budgets: [['Under €1k', 'Do 1.000 €'], ['€1–3k', '1.000–3.000 €'], ['€3–10k', '3.000–10.000 €'], ['€10k+', '10.000 €+'], ['Not sure', 'Još ne znate']],
+      timelines: [['As soon as possible', 'Što prije'], ['1–3 months', '1–3 mjeseca'], ['Flexible', 'Fleksibilno']],
+      validation: { name: 'Unesite svoje ime.', email: 'Unesite imejl adresu.', invalidEmail: 'Unesite ispravnu imejl adresu.', type: 'Izaberite šta vam je potrebno.', message: 'Ukratko opišite svoj projekat.' },
+    },
     case: { problem: 'Poslovni problem', system: 'Rješenje', flow: 'Koraci za korisnika', engineering: 'Tehnička izvedba', technology: 'Tehnologije', capabilities: 'Mogućnosti projekta' },
     footer: 'Nezavisni studio za razvoj softvera',
   },
@@ -79,9 +112,7 @@ function ProjectGroup({ group, entries, lang, t, withBase, motionPaused }) {
 
 function App({ page }) {
   const { lang, project, notFound } = page
-  const [formStatus, setFormStatus] = useState('idle')
   const [motionPaused, setMotionPaused] = useState(false)
-  const submissionInProgressRef = useRef(false)
   const t = copy[lang]
   const withBase = (path) => `${import.meta.env.BASE_URL}${path.replace(/^\//, '')}`
   const home = pagePath(lang)
@@ -119,35 +150,6 @@ function App({ page }) {
     return () => observer.disconnect()
   }, [page])
 
-  const handleSubmit = async (event) => {
-    event.preventDefault()
-    if (!inquiryAccessKey || submissionInProgressRef.current) return
-    const form = event.currentTarget
-    for (const name of ['name', 'company', 'email', 'message', 'budget', 'timeline']) {
-      form.elements.namedItem(name).value = form.elements.namedItem(name).value.trim()
-    }
-    if (!form.reportValidity()) return
-    const formData = new FormData(form)
-    if (formData.has('botcheck')) return
-    formData.append('access_key', inquiryAccessKey)
-    formData.append('subject', `SkaleDigitals inquiry from ${formData.get('name') || 'website visitor'}`)
-    formData.append('from_name', formData.get('name') || 'SkaleDigitals website visitor')
-    submissionInProgressRef.current = true
-    setFormStatus('sending')
-    try {
-      const response = await fetch('https://api.web3forms.com/submit', {
-        method: 'POST',
-        headers: { Accept: 'application/json' },
-        body: formData,
-        signal: AbortSignal.timeout(15000),
-      })
-      const result = await response.json()
-      if (!response.ok || result.success !== true) throw new Error('Submission failed')
-      form.reset(); setFormStatus('success')
-    } catch { setFormStatus('error') }
-    finally { submissionInProgressRef.current = false }
-  }
-
   const structuredData = { '@context': 'https://schema.org', '@type': 'Organization', '@id': `${siteUrl}/#studio`, name: 'SkaleDigitals', description: siteDescription[lang], url: siteUrl + home, email: 'skaledigitalss@gmail.com', image: siteUrl + socialPreview[lang], sameAs: ['https://instagram.com/skaledigitals'] }
 
   return <div className="site-shell" data-motion-paused={motionPaused || undefined} style={{ '--brand-mark': `url("${withBase('brand/sd-monogram.png')}")` }}>
@@ -173,6 +175,10 @@ function App({ page }) {
               </div>
             </div>
           </div>
+          <a className="hero-product" href={pagePath(lang, heroProject)}>
+            <img src={withBase(heroProject.previewImage)} srcSet={`${withBase(heroProject.previewSmallImage)} 640w, ${withBase(heroProject.previewImage)} 1160w`} sizes="(max-width: 960px) 92vw, 43vw" alt={lang === 'sr' ? 'ArbexFund, originalni ekran za izbor paketa' : 'ArbexFund, original plan-selection interface'} width={heroProject.imageWidth} height={heroProject.imageHeight} decoding="async" fetchPriority="high" />
+            <span className="hero-product-caption"><strong>ArbexFund</strong><span>{t.work.view}<HiChevronRight aria-hidden="true" /></span></span>
+          </a>
         </div>
       </section>
 
@@ -222,8 +228,7 @@ function App({ page }) {
             <AgencyHandoff lang={lang} />
             <div className="partner-actions">
               <a className="button button-primary" href={inquiryAccessKey ? '#contact' : 'mailto:skaledigitalss@gmail.com?subject=SkaleDigitals%20agency%20partnership'} onClick={() => {
-                const field = document.getElementById('project-brief')?.elements.namedItem('type')
-                if (field) field.value = 'agency'
+                document.querySelector('#project-brief input[name="type"][value="agency"]')?.click()
               }}>{t.partners.cta}<HiChevronRight aria-hidden="true" /></a>
               <a className="case-back" href="#work">{t.hero.secondary}</a>
             </div>
@@ -273,33 +278,13 @@ function App({ page }) {
             <p>{t.contact.body}</p>
             <p>{lang === 'sr' ? 'Za digitalne i marketinške agencije dostupan je i razvoj pod vašim brendom.' : 'We also work with digital and marketing agencies as a white-label development partner.'}</p>
             <a className="direct-email" href="mailto:skaledigitalss@gmail.com"><HiEnvelope aria-hidden="true" />skaledigitalss@gmail.com</a>
+            <div className="contact-next">
+              <h3>{t.contact.nextTitle}</h3>
+              <ol>{t.contact.nextSteps.map((step, index) => <li key={step}><span aria-hidden="true">{String(index + 1).padStart(2, '0')}</span><p>{step}</p></li>)}</ol>
+            </div>
             <a className="case-back" href="#partners">{t.partners.cta}</a>
           </div>
-          {inquiryAccessKey && <form className="project-form" id="project-brief" method="post" onSubmit={handleSubmit}>
-            <input type="checkbox" name="botcheck" hidden autoComplete="off" />
-            <label><span>{t.contact.name}</span><input name="name" type="text" required autoComplete="name" maxLength="120" /></label>
-            <label><span>{t.contact.email}</span><input name="email" type="email" required autoComplete="email" maxLength="254" /></label>
-            <label className="form-wide"><span>{lang === 'sr' ? 'Firma (opciono)' : 'Company (optional)'}</span><input name="company" autoComplete="organization" maxLength="150" /></label>
-            <label className="form-wide">
-              <span>{t.contact.type}</span>
-              <select name="type" defaultValue="" required>
-                <option value="" disabled>{t.contact.choose}</option>
-                {t.contact.types.map((item) => <option key={item}>{item}</option>)}
-                <option value="agency">{lang === 'sr' ? 'Saradnja sa agencijom' : 'Agency or white-label work'}</option>
-              </select>
-            </label>
-            <label className="form-wide"><span>{t.contact.details}</span><textarea name="message" rows="4" required maxLength="5000" /></label>
-            <label><span>{lang === 'sr' ? 'Okvirni budžet (opciono)' : 'Approximate budget (optional)'}</span><input name="budget" type="text" maxLength="100" /></label>
-            <label><span>{lang === 'sr' ? 'Željeni rok (opciono)' : 'Preferred timeline (optional)'}</span><input name="timeline" type="text" maxLength="100" /></label>
-            <button className="button button-primary form-submit" type="submit" disabled={formStatus === 'sending'}>
-              {formStatus === 'sending' ? t.contact.sending : t.contact.send}<HiChevronRight aria-hidden="true" />
-            </button>
-            <p className={`form-status ${formStatus}`} role="status">
-              {formStatus === 'sending' && t.contact.sending}
-              {formStatus === 'success' && t.contact.success}
-              {formStatus === 'error' && t.contact.error}
-            </p>
-          </form>}
+          {inquiryAccessKey && <InquiryForm copy={t.contact} accessKey={inquiryAccessKey} />}
           {!inquiryAccessKey && <div className="email-brief">
             <h3>{lang === 'sr' ? 'Šta da uključite u upit' : 'What to include in your brief'}</h3>
             <ul>{(lang === 'sr' ? ['Šta želite da izradite ili unaprijedite', 'Koje alate već koristite', 'Okvirni budžet i rok, ako ih znate'] : ['What you want to build or improve', 'The tools you already use', 'Approximate budget and timeline, if you know them']).map((item) => <li key={item}>{item}</li>)}</ul>

@@ -14,6 +14,7 @@ export const approvedEngineeringProjects = [
     application: { en: 'The architecture is relevant to businesses that need account plans, payment reconciliation and a customer portal.', sr: 'Sličan pristup može se koristiti za pakete usluga, praćenje uplata i korisničke portale.' },
     technologies: ['React', 'Node.js', 'Express', 'MongoDB', 'Mongoose', 'Stripe', 'NOWPayments'],
     desktop: 'work/arbexpc.png', imageWidth: 1160, imageHeight: 825, mobile: 'work/arbexmob.png', mobileWidth: 273, mobileHeight: 520,
+    previewImage: 'work/arbex-plan.webp', previewSmallImage: 'work/arbex-plan-640.webp',
     showcaseImage: 'work/arbex-original-dashboard-desktop.jpg', showcaseWidth: 1440, showcaseHeight: 960,
     showcaseNote: { en: 'Account dashboard · Test environment', sr: 'Korisnički nalog · Testno okruženje' },
     screenshotNote: { en: 'Original public plan-selection interface from the archived client project.', sr: 'Originalni javni prikaz izbora paketa sa arhiviranog klijentskog projekta.' },

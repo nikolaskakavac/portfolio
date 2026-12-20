@@ -3,7 +3,7 @@ import { approvedEngineeringProjects } from '../engineering-projects.js'
 import { pagePath } from '../site.js'
 
 const arbex = approvedEngineeringProjects.find(project => project.id === 'arbexfund')
-const totals = [2, 100, 150]
+const totals = [100, 150]
 
 export default function ArbexProof({ lang, motionPaused, onToggleMotion }) {
   const ref = useRef(null)
@@ -64,12 +64,11 @@ export default function ArbexProof({ lang, motionPaused, onToggleMotion }) {
       <div className="proof-attribution">
         <a href={pagePath(lang, arbex)} className="proof-project">ArbexFund</a>
         <p>{sr ? 'Plaćeni klijentski projekat · Arhivirano' : 'Paid client project · Archived'}</p>
-        <small>{sr ? 'Istorijski podaci prema evidenciji vlasnika studija.' : 'Historical figures reported by the studio owner.'}</small>
       </div>
       <dl className="proof-metrics">
         {arbex.outcomes[lang].map(([value, label], index) => <div key={label}>
           <dt>{label}</dt>
-          <dd><span aria-hidden="true">{(motionPaused ? totals : numbers)[index]}{index ? '+' : <small>{sr ? ' sedmice' : ' weeks'}</small>}</span><span className="visually-hidden">{value}</span></dd>
+          <dd><span aria-hidden="true">{index === 0 ? <>2<small>{sr ? ' sedmice' : ' weeks'}</small></> : <>{(motionPaused ? totals : numbers)[index - 1]}+</>}</span><span className="visually-hidden">{value}</span></dd>
         </div>)}
       </dl>
       <button className="motion-toggle" type="button" onClick={onToggleMotion}>{motionPaused ? (sr ? 'Pokreni animacije' : 'Resume motion') : (sr ? 'Pauziraj animacije' : 'Pause motion')}</button>
