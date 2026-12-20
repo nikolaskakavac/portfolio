@@ -25,6 +25,8 @@ export const releaseWorkFiles = [
 export const releasePublicFiles = [
   'brand/sd-monogram.png',
   'brand/sd-icon-32.png',
+  'brand/sd-icon-48.png',
+  'favicon.ico',
   'brand/sd-icon-180.png',
   'brand/sd-icon-192.png',
   'brand/sd-icon-512.png',
