@@ -8,7 +8,7 @@ export const siteTitle = {
 }
 export const siteDescription = {
   en: 'Independent software studio for websites, e-commerce, custom web applications, AI automation and systems integration.',
-  sr: 'Nezavisni studio za izradu sajtova, online prodavnica i poslovnog softvera po mjeri, uz AI automatizaciju i povezivanje sistema.',
+  sr: 'Nezavisni studio za izradu sajtova, online prodavnica i poslovnog softvera po meri, uz AI automatizaciju i povezivanje sistema.',
 }
 export const socialPreview = {
   en: '/skaledigitals-social-preview.jpg',

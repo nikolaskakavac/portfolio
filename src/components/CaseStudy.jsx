@@ -79,7 +79,7 @@ export default function CaseStudy({ project, lang, t, home, asset }) {
         {project.id === 'agentmasterclass' && <section className="customer-flow case-payment-flow">
           <h2>{isSerbian ? 'Kako se potvrđuje kartična uplata' : 'How card payment is confirmed'}</h2>
           <ol>{(isSerbian
-            ? ['Polaznik se prijavljuje', 'Plaća karticom', 'Stripe šalje potpisano obavještenje', 'Sistem provjerava potpis i evidentira uplatu']
+            ? ['Polaznik se prijavljuje', 'Plaća karticom', 'Stripe šalje potpisano obaveštenje', 'Sistem proverava potpis i evidentira uplatu']
             : ['Applicant enrols', 'Pays by card', 'Stripe sends a signed event', 'The system verifies the signature and records payment']
           ).map((step) => <li key={step}>{step}</li>)}</ol>
         </section>}
@@ -88,7 +88,7 @@ export default function CaseStudy({ project, lang, t, home, asset }) {
           <ol>{project.flow[lang].map((step) => <li key={step}>{step}</li>)}</ol>
         </section>
         {project.application && <section className="customer-flow">
-          <h2>{isSerbian ? 'Primjena u poslovanju' : 'Business applications'}</h2>
+          <h2>{isSerbian ? 'Primena u poslovanju' : 'Business applications'}</h2>
           <p>{project.application[lang]}</p>
         </section>}
         <div className="case-footer">

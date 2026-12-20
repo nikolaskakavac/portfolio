@@ -43,26 +43,26 @@ const content = {
   },
   sr: {
     operations: {
-      workspace: 'Poslovanje', menu: ['Pregled', 'Klijenti', 'Raspored', 'Izvještaji'], today: 'Ove sedmice',
-      heading: 'Pregled poslovanja', overview: 'Sedmični termini', active: 'Otvoreni upiti',
-      appointment: 'Konsultacije na terenu', customers: 'Najnoviji klijenti', days: ['Pon', 'Uto', 'Sri', 'Čet', 'Pet'],
+      workspace: 'Poslovanje', menu: ['Pregled', 'Klijenti', 'Raspored', 'Izveštaji'], today: 'Ove nedelje',
+      heading: 'Pregled poslovanja', overview: 'Nedeljni termini', active: 'Otvoreni upiti',
+      appointment: 'Konsultacije na terenu', customers: 'Najnoviji klijenti', days: ['Pon', 'Uto', 'Sre', 'Čet', 'Pet'],
       selected: 'Današnji raspored', all: 'Svi klijenti',
       names: ['North Studio', 'Orchard Works', 'Field Office'], jobs: ['Konsultacije', 'Nova ponuda', 'Održavanje'],
       states: ['Zakazano', 'U pregledu', 'Završeno'],
     },
     payment: {
-      checkout: 'Naplata', order: 'Narudžba #104', item: 'Konsultacije za projekat', card: 'Način plaćanja',
+      checkout: 'Naplata', order: 'Porudžbina #104', item: 'Konsultacije za projekat', card: 'Način plaćanja',
       expiry: 'Važi do', security: 'Sigurnosni kod', pay: 'Plati 120,00 €',
       confirmed: 'Uplata primljena', total: '120,00 €', method: 'Kartica završava sa 4242',
       processing: 'Obrada uplate', pending: 'Na čekanju', confirmedStatus: 'Potvrđeno',
-      activity: 'Posljednje transakcije', status: 'Uspješna', management: 'Plaćanja', today: 'Danas',
-      events: ['Kartica odobrena', 'Narudžba povezana', 'Potvrda poslata'],
+      activity: 'Poslednje transakcije', status: 'Uspešna', management: 'Plaćanja', today: 'Danas',
+      events: ['Kartica odobrena', 'Porudžbina povezana', 'Potvrda poslata'],
       ledger: [['#104', 'Konsultacije', '120,00 €'], ['#103', 'Rezervacija', '85,00 €']],
     },
     ai: {
       title: 'Radni prostor za dokumente', document: 'Vodič za rezervacije.pdf', page: '2 od 4', chat: 'Asistent', sources: 'Izvorni dokument',
       excerptTitle: 'Rezervacija i potvrda', excerptIntro: 'Kada klijent odabere uslugu, upišite željeni termin u kalendar.', excerpt: 'Nakon uplate pošaljite potvrdu sa datumom, vremenom i kontakt podacima.',
-      question: 'Šta slijedi kada klijent rezerviše termin?', answer: 'Nakon evidentirane uplate, klijentu pošaljite potvrdu sa:', answerItems: ['Datumom i vremenom termina', 'Kontaktom za izmjene'],
+      question: 'Šta sledi kada klijent rezerviše termin?', answer: 'Nakon evidentirane uplate, klijentu pošaljite potvrdu sa:', answerItems: ['Datumom i vremenom termina', 'Kontaktom za izmene'],
       source: 'Vodič za rezervacije · strana 2', action: 'Tok automatizacije', events: ['Dokument obrađen', 'Odgovor pripremljen', 'Nacrt imejla spreman'],
     },
     shop: {

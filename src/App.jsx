@@ -53,38 +53,38 @@ const copy = {
   },
   sr: {
     nav: { work: 'Projekti', services: 'Usluge', process: 'Proces', about: 'O nama', contact: 'Kontakt' },
-    hero: { eyebrow: 'Nezavisni studio za softver i automatizaciju', title: ['Digitalni sistemi za', 'vaše poslovanje.'], body: 'Izrađujemo softver po mjeri, sajtove i automatizacije koje olakšavaju svakodnevni rad, povezuju vaše alate i pomažu razvoju poslovanja.', primary: 'Razgovarajmo o projektu', secondary: 'Pogledajte radove', client: 'Projekat za klijenta', caseStudy: 'O projektu', desktopAlt: 'Naslovna strana sajta AgentMasterclass na računaru', mobileAlt: 'Naslovna strana sajta AgentMasterclass na telefonu' },
+    hero: { eyebrow: 'Nezavisni studio za softver i automatizaciju', title: ['Digitalni sistemi za', 'vaše poslovanje.'], body: 'Izrađujemo softver po meri, sajtove i automatizacije koje olakšavaju svakodnevni rad, povezuju vaše alate i pomažu razvoju poslovanja.', primary: 'Razgovarajmo o projektu', secondary: 'Pogledajte radove', client: 'Projekat za klijenta', caseStudy: 'O projektu', desktopAlt: 'Naslovna strana sajta AgentMasterclass na računaru', mobileAlt: 'Naslovna strana sajta AgentMasterclass na telefonu' },
     groups: { client: 'Izdvojeni klijentski projekti', lab: 'Inženjerski projekti', additional: 'Ostali izdvojeni radovi' },
-    partners: { title: 'Razvoj za digitalne agencije', body: 'Podrška za jedan projekat ili dugoročniju saradnju. Za agencije iz regiona i inostranstva razvijamo korisničke interfejse, kompletne aplikacije i API-je.', detail: 'Unaprijed dogovaramo obim posla, predaju, testiranje i dokumentaciju. Rad pod vašim brendom i povjerljivost uređujemo dogovorom.', cta: 'Razgovarajmo o saradnji' },
+    partners: { title: 'Razvoj za digitalne agencije', body: 'Podrška za jedan projekat ili dugoročniju saradnju. Za agencije iz regiona i inostranstva razvijamo korisničke interfejse, kompletne aplikacije i API-je.', detail: 'Unapred dogovaramo obim posla, predaju, testiranje i dokumentaciju. Rad pod vašim brendom i poverljivost uređujemo dogovorom.', cta: 'Razgovarajmo o saradnji' },
     work: { title: 'Izdvojeni projekti', view: 'Pogledajte projekat', desktop: 'prikaz na računaru', mobile: 'prikaz na telefonu' },
-    services: { title: 'Šta izrađujemo', body: 'Olakšajte prodaju i svakodnevni rad ili povežite alate koje već koristite.', scope: 'Pogledajte kako takva rješenja mogu izgledati.', items: [
-      ['Sajtovi i online prodavnice', 'Pomozite kupcima da brzo razumiju ponudu, rezervišu termin ili kupe proizvod preko sajta.', 'Dizajn i izrada sajtova · Stranice za kampanje · Online prodavnice · Rezervacije'],
-      ['Softver po mjeri', 'Vodite klijente, termine i svakodnevne poslove na jednom mjestu ili razvijte prvu verziju novog proizvoda.', 'CRM · Interni alati · Poslovni pregledi · Portali za klijente · Aplikacije na pretplatu'],
-      ['AI i automatizacija', 'Smanjite ručni rad: automatski proslijedite upite, preuzmite podatke iz dokumenata ili dodajte AI asistenta postojećoj aplikaciji.', 'Ugradnja AI funkcija · Asistenti i agenti za zadatke · Obrada dokumenata · Automatizacija poslovnih procesa'],
-      ['Plaćanja i integracije', 'Povežite naplatu, obavještenja o uplatama i podatke o kupcima da biste mogli pratiti transakcije na jednom mjestu.', 'Stripe i kripto plaćanja · Webhook obavještenja · Evidencija transakcija · API integracije'],
+    services: { title: 'Šta izrađujemo', body: 'Olakšajte prodaju i svakodnevni rad ili povežite alate koje već koristite.', scope: 'Pogledajte kako takva rešenja mogu izgledati.', items: [
+      ['Sajtovi i online prodavnice', 'Pomozite kupcima da brzo razumeju ponudu, rezervišu termin ili kupe proizvod preko sajta.', 'Dizajn i izrada sajtova · Stranice za kampanje · Online prodavnice · Rezervacije'],
+      ['Softver po meri', 'Vodite klijente, termine i svakodnevne poslove na jednom mestu ili razvijte prvu verziju novog proizvoda.', 'CRM · Interni alati · Poslovni pregledi · Portali za klijente · Aplikacije na pretplatu'],
+      ['AI i automatizacija', 'Smanjite ručni rad: automatski prosledite upite, preuzmite podatke iz dokumenata ili dodajte AI asistenta postojećoj aplikaciji.', 'Ugradnja AI funkcija · Asistenti i agenti za zadatke · Obrada dokumenata · Automatizacija poslovnih procesa'],
+      ['Plaćanja i integracije', 'Povežite naplatu, obaveštenja o uplatama i podatke o kupcima da biste mogli pratiti transakcije na jednom mestu.', 'Stripe i kripto plaćanja · Webhook obaveštenja · Evidencija transakcija · API integracije'],
     ] },
-    systems: { title: 'Jedna rezervacija. Sve ostalo ide automatski.', body: 'Primjer kako povezivanje rezervacija, evidencije klijenata, uplata i podsjetnika može smanjiti svakodnevni administrativni posao.', steps: [
-      ['Sajt', 'Posjetilac bira uslugu.'], ['Rezervacija', 'Bira slobodan termin.'], ['Evidencija klijenata', 'Rezervacija ažurira zapis o klijentu.'], ['Organizacija rada', 'Zaposleni vide naredni termin.'], ['Plaćanje', 'Uplata se povezuje sa rezervacijom.'], ['Podsjetnik', 'Klijent automatski dobija podsjetnik.'],
+    systems: { title: 'Jedna rezervacija. Sve ostalo ide automatski.', body: 'Primer kako povezivanje rezervacija, evidencije klijenata, uplata i podsetnika može smanjiti svakodnevni administrativni posao.', steps: [
+      ['Sajt', 'Posetilac bira uslugu.'], ['Rezervacija', 'Bira slobodan termin.'], ['Evidencija klijenata', 'Rezervacija ažurira zapis o klijentu.'], ['Organizacija rada', 'Zaposleni vide naredni termin.'], ['Plaćanje', 'Uplata se povezuje sa rezervacijom.'], ['Podsetnik', 'Klijent automatski dobija podsetnik.'],
     ] },
-    process: { title: 'Od prvog razgovora do objave', steps: [['Razgovor', 'Dogovaramo koji problem rješavamo i ko će koristiti rješenje.'], ['Ponuda', 'Utvrđujemo obim posla, budžet i rokove.'], ['Dizajn i izrada', 'Tokom izrade zajedno pregledamo ključne ekrane i korake.'], ['Provjera i objava', 'Testiramo glavne zadatke, objavljujemo projekat i pokazujemo vam kako se koristi.'], ['Poslije objave', 'Dogovaramo podršku i naredna unapređenja.']] },
-    about: { eyebrow: 'O studiju', title: 'Nezavisan studio.', body: 'SkaleDigitals razvija softver i digitalna rješenja za poslovanje. Vodimo projekat od prvog razgovora do dizajna, izrade i objave.', second: 'Dogovaramo šta vam je potrebno, tehničke odluke objašnjavamo jednostavno i pokazujemo vam kako da koristite rješenje nakon objave.' },
+    process: { title: 'Od prvog razgovora do objave', steps: [['Razgovor', 'Dogovaramo koji problem rešavamo i ko će koristiti rešenje.'], ['Ponuda', 'Utvrđujemo obim posla, budžet i rokove.'], ['Dizajn i izrada', 'Tokom izrade zajedno pregledamo ključne ekrane i korake.'], ['Provera i objava', 'Testiramo glavne zadatke, objavljujemo projekat i pokazujemo vam kako se koristi.'], ['Posle objave', 'Dogovaramo podršku i naredna unapređenja.']] },
+    about: { eyebrow: 'O studiju', title: 'Nezavisan studio.', body: 'SkaleDigitals razvija softver i digitalna rešenja za poslovanje. Vodimo projekat od prvog razgovora do dizajna, izrade i objave.', second: 'Dogovaramo šta vam je potrebno, tehničke odluke objašnjavamo jednostavno i pokazujemo vam kako da koristite rešenje nakon objave.' },
     contact: {
       eyebrow: 'Kontakt', title: 'Recite nam šta vam treba.',
-      body: 'Opišite šta želite da unaprijedite, koje alate već koristite i gdje vam treba pomoć. Možete nam pisati i direktno na imejl.',
+      body: 'Opišite šta želite da unapredite, koje alate već koristite i gde vam treba pomoć. Možete nam pisati i direktno na imejl.',
       name: 'Ime', email: 'Imejl', company: 'Firma (opciono)', type: 'Šta vam je potrebno?', details: 'Poruka',
-      placeholder: 'Šta želite da izradite ili unaprijedite? Koje alate već koristite?',
+      placeholder: 'Šta želite da izradite ili unapredite? Koje alate već koristite?',
       budget: 'Budžet (opciono)', timeline: 'Rok (opciono)', send: 'Pošaljite upit', sending: 'Šalje se…',
       assurance: 'Bez obaveze. Obično odgovaramo u roku od 24 sata.',
       success: 'Hvala! Vaša poruka je poslata.',
       error: 'Poruka nije poslata. Pokušajte ponovo ili nam pišite na',
-      nextTitle: 'Šta slijedi?',
-      nextSteps: ['Pročitaćemo upit i nastojati da odgovorimo u roku od 24 sata.', 'Kratak razgovor da utvrdimo ciljeve i obim posla.', 'Pisana ponuda sa definisanim obimom, cijenom i rokom.'],
-      types: [['Custom software', 'Softver po mjeri'], ['Payments & integrations', 'Plaćanja i integracije'], ['AI & automation', 'AI i automatizacija'], ['Website or online store', 'Sajt ili online prodavnica'], ['agency', 'Saradnja sa agencijom'], ['Not sure yet', 'Još niste sigurni']],
+      nextTitle: 'Šta sledi?',
+      nextSteps: ['Pročitaćemo upit i nastojati da odgovorimo u roku od 24 sata.', 'Kratak razgovor da utvrdimo ciljeve i obim posla.', 'Pisana ponuda sa definisanim obimom, cenom i rokom.'],
+      types: [['Custom software', 'Softver po meri'], ['Payments & integrations', 'Plaćanja i integracije'], ['AI & automation', 'AI i automatizacija'], ['Website or online store', 'Sajt ili online prodavnica'], ['agency', 'Saradnja sa agencijom'], ['Not sure yet', 'Još niste sigurni']],
       budgets: [['Under €1k', 'Do 1.000 €'], ['€1–3k', '1.000–3.000 €'], ['€3–10k', '3.000–10.000 €'], ['€10k+', '10.000 €+'], ['Not sure', 'Još ne znate']],
-      timelines: [['As soon as possible', 'Što prije'], ['1–3 months', '1–3 mjeseca'], ['Flexible', 'Fleksibilno']],
+      timelines: [['As soon as possible', 'Što pre'], ['1–3 months', '1–3 meseca'], ['Flexible', 'Fleksibilno']],
       validation: { name: 'Unesite svoje ime.', email: 'Unesite imejl adresu.', invalidEmail: 'Unesite ispravnu imejl adresu.', type: 'Izaberite šta vam je potrebno.', message: 'Ukratko opišite svoj projekat.' },
     },
-    case: { problem: 'Poslovni problem', system: 'Rješenje', flow: 'Koraci za korisnika', engineering: 'Tehnička izvedba', technology: 'Tehnologije', capabilities: 'Mogućnosti projekta' },
+    case: { problem: 'Poslovni problem', system: 'Rešenje', flow: 'Koraci za korisnika', engineering: 'Tehnička izvedba', technology: 'Tehnologije', capabilities: 'Mogućnosti projekta' },
     footer: 'Nezavisni studio za razvoj softvera',
   },
 }
@@ -226,7 +226,6 @@ function App({ page }) {
 
       <section className="section engineering-lab" id="engineering-lab" aria-label={t.groups.lab}>
         <div className="shell lab-inner">
-          <pre className="lab-code" aria-hidden="true">{`const [conversationItems, documentItems] = await Promise.all([\n  getConversations(),\n  getDocuments()\n])`}</pre>
           {portfolioGroups.filter(([group]) => group !== 'client').map(([group, entries]) => <ProjectGroup key={group} {...{ group, entries, lang, t, withBase, motionPaused }} />)}
         </div>
       </section>
@@ -301,7 +300,7 @@ function App({ page }) {
           {inquiryAccessKey && <InquiryForm copy={t.contact} accessKey={inquiryAccessKey} />}
           {!inquiryAccessKey && <div className="email-brief">
             <h3>{lang === 'sr' ? 'Šta da uključite u upit' : 'What to include in your brief'}</h3>
-            <ul>{(lang === 'sr' ? ['Šta želite da izradite ili unaprijedite', 'Koje alate već koristite', 'Okvirni budžet i rok, ako ih znate'] : ['What you want to build or improve', 'The tools you already use', 'Approximate budget and timeline, if you know them']).map((item) => <li key={item}>{item}</li>)}</ul>
+            <ul>{(lang === 'sr' ? ['Šta želite da izradite ili unapredite', 'Koje alate već koristite', 'Okvirni budžet i rok, ako ih znate'] : ['What you want to build or improve', 'The tools you already use', 'Approximate budget and timeline, if you know them']).map((item) => <li key={item}>{item}</li>)}</ul>
             <a className="button button-primary" href="mailto:skaledigitalss@gmail.com">{lang === 'sr' ? 'Napišite imejl' : 'Write an email'}<HiChevronRight aria-hidden="true" /></a>
           </div>}
         </div>

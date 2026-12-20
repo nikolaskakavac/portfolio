@@ -182,7 +182,6 @@ button, input, select, textarea { border: 0; }
 .project-preview:hover .project-link { color: var(--hero-blue-ink); text-decoration: underline; }
 .engineering-lab { background: #0a101c; border-block: 1px solid var(--line); }
 .lab-inner { position: relative; isolation: isolate; padding: clamp(20px, 3vw, 48px); border: 1px solid var(--line); border-radius: 8px; background: var(--surface); }
-.lab-code { position: absolute; pointer-events: none; z-index: -1; overflow: hidden; right: clamp(18px, 4vw, 54px); top: 8px; max-width: 42%; margin: 0; color: var(--muted); font-family: var(--mono); font-size: clamp(.72rem, 1.1vw, .82rem); line-height: 1.55; }
 .engineering-lab .project-preview { background: var(--bg); }
 .engineering-lab .portfolio-group > h3 { font-size: clamp(1.75rem, 4vw, 3.6rem); letter-spacing: -.045em; margin-bottom: 24px; }
 .selected-work { padding-top: clamp(36px, 4vw, 64px); }
@@ -432,7 +431,6 @@ button, input, select, textarea { border: 0; }
   .project-feature { gap: var(--mobile-component); padding-top: var(--mobile-text); }
   .project-copy h4 { font-size: clamp(1.44rem, 5vw, 1.75rem); margin-top: 8px; }
   .project-preview .project-visual :is(img, video) { transform: none; }
-  .lab-code { display: none; }
   .lab-inner { padding: 14px; }
   .contact-inner, .process-inner { gap: var(--mobile-component); }
   .contact-copy, .about-copy { gap: var(--mobile-text); }

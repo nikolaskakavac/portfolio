@@ -68,7 +68,7 @@ export default function ArbexProof({ lang, motionPaused, onToggleMotion }) {
       <dl className="proof-metrics">
         {arbex.outcomes[lang].map(([value, label], index) => <div key={label}>
           <dt>{label}</dt>
-          <dd><span aria-hidden="true">{index === 0 ? <>2<small>{sr ? ' sedmice' : ' weeks'}</small></> : <>{(motionPaused ? totals : numbers)[index - 1]}+</>}</span><span className="visually-hidden">{value}</span></dd>
+          <dd><span aria-hidden="true">{index === 0 ? <>2<small>{sr ? ' nedelje' : ' weeks'}</small></> : <>{(motionPaused ? totals : numbers)[index - 1]}+</>}</span><span className="visually-hidden">{value}</span></dd>
         </div>)}
       </dl>
       <button className="motion-toggle" type="button" onClick={onToggleMotion}>{motionPaused ? (sr ? 'Pokreni animacije' : 'Resume motion') : (sr ? 'Pauziraj animacije' : 'Pause motion')}</button>

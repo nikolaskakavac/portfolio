@@ -9,14 +9,14 @@ const examples = {
   },
   sr: {
     contact: 'Pošaljite upit za ovu uslugu',
-    workflow: [['Usluga izabrana', 'Prvi razgovor'], ['Termin rezervisan', 'Četvrtak · 09:30'], ['Evidencija ažurirana', 'Dodat prvi razgovor'], ['Raspored ažuriran', 'Novi termin'], ['Uplata povezana', 'Potvrda evidentirana'], ['Podsjetnik zakazan', 'Srijeda · 09:30']],
+    workflow: [['Usluga izabrana', 'Prvi razgovor'], ['Termin rezervisan', 'Četvrtak · 09:30'], ['Evidencija ažurirana', 'Dodat prvi razgovor'], ['Raspored ažuriran', 'Novi termin'], ['Uplata povezana', 'Potvrda evidentirana'], ['Podsetnik zakazan', 'Sreda · 09:30']],
   },
 }
 
 export function AgencyHandoff({ lang }) {
   const sr = lang === 'sr'
   const rows = sr
-    ? [['Dogovor o projektu', 'Obim posla, odgovornosti i način komunikacije.'], ['Razvoj i integracije', 'Frontend, aplikacije i API-ji u dogovorenom obimu.'], ['Provjera i predaja', 'Provjereni ključni tokovi, izvorni kod i uputstva za predaju.']]
+    ? [['Dogovor o projektu', 'Obim posla, odgovornosti i način komunikacije.'], ['Razvoj i integracije', 'Frontend, aplikacije i API-ji u dogovorenom obimu.'], ['Provera i predaja', 'Provereni ključni tokovi, izvorni kod i uputstva za predaju.']]
     : [['Project brief', 'Scope, responsibilities and how we communicate.'], ['Build and integration', 'Frontend, applications and APIs within the agreed scope.'], ['Testing and handoff', 'Tested core workflows, source code and handoff notes.']]
 
   return <div className="agency-delivery">
@@ -61,7 +61,7 @@ export function ConnectedWorkflow({ steps, lang }) {
         <p className="workflow-day">{sr ? 'Četvrtak' : 'Thursday'}</p>
         <dl>
           <div><dt>{sr ? 'Uplata' : 'Payment'}</dt><dd>{sr ? 'Povezana s rezervacijom' : 'Matched to booking'}</dd></div>
-          <div><dt>{sr ? 'Podsjetnik' : 'Reminder'}</dt><dd>{events[5][1]}</dd></div>
+          <div><dt>{sr ? 'Podsetnik' : 'Reminder'}</dt><dd>{events[5][1]}</dd></div>
         </dl>
       </div>
       <div className="workflow-activity" data-sequence>

@@ -10,15 +10,15 @@ export const featuredProject = {
     eyebrow: { en: 'Real estate education', sr: 'Edukacija za agente nekretnina' },
     summary: { en: 'The ArbexFund client returned for a second engagement: course enrollment and payments for real estate agent training.', sr: 'Klijent sa projekta ArbexFund ponovo nas je angažovao za prijave i plaćanja za obuku agenata za nekretnine.' },
     previewSummary: { en: 'Course enrollment and payments for real estate agent training, built for a returning client.', sr: 'Prijave i plaćanja za obuku agenata za nekretnine, drugi projekat za istog klijenta.' },
-    challenge: { en: 'Beginners and working agents need different information before choosing a training program.', sr: 'Početnicima i agentima koji već rade potrebne su različite informacije prije izbora programa obuke.' },
-    solution: { en: 'The public pages separate the two audiences, present both programs, and show clear entry points to apply or continue to payment.', sr: 'Javne stranice razdvajaju dvije grupe, predstavljaju oba programa i pokazuju jasne ulaze za prijavu ili nastavak plaćanja.' },
+    challenge: { en: 'Beginners and working agents need different information before choosing a training program.', sr: 'Početnicima i agentima koji već rade potrebne su različite informacije pre izbora programa obuke.' },
+    solution: { en: 'The public pages separate the two audiences, present both programs, and show clear entry points to apply or continue to payment.', sr: 'Javne stranice razdvajaju dve grupe, predstavljaju oba programa i pokazuju jasne ulaze za prijavu ili nastavak plaćanja.' },
     capabilities: { en: ['Education website', 'Two program paths', 'Application entry', 'Mobile experience'], sr: ['Sajt za edukaciju', 'Dva programa', 'Prijava', 'Mobilno iskustvo'] },
-    flow: { en: ['Visitor', 'Choose a path', 'Compare programs', 'View a program', 'Apply'], sr: ['Posjetilac', 'Izbor puta', 'Poređenje programa', 'Pregled programa', 'Prijava'] },
+    flow: { en: ['Visitor', 'Choose a path', 'Compare programs', 'View a program', 'Apply'], sr: ['Posetilac', 'Izbor puta', 'Poređenje programa', 'Pregled programa', 'Prijava'] },
     desktop: 'work/agentmasterclass-desktop.webp', socialImage: 'work/agentmasterclass-desktop.png', imageWidth: 1657, imageHeight: 821, mobile: 'work/agentmasterclass-mobile.webp', mobileWidth: 306, mobileHeight: 684,
     detailImage: 'work/agentmasterclass-program-mobile.webp', detailWidth: 312, detailHeight: 695,
     detailCaption: { en: 'Program selection on mobile', sr: 'Izbor programa na telefonu' },
     recording: null,
-    engineering: { en: 'Enrollees could choose card payment or bank transfer. For card payments, the system verified Stripe webhook signatures before setting paid status. Idempotent updates handled repeat events without applying the same status change twice.', sr: 'Polaznici su mogli da plate karticom ili bankovnim transferom. Kod kartičnih uplata sistem je provjeravao potpis Stripe obavještenja prije označavanja uplate kao plaćene. Ponovljena obavještenja nisu ponovo mijenjala status.' },
+    engineering: { en: 'Enrollees could choose card payment or bank transfer. For card payments, the system verified Stripe webhook signatures before setting paid status. Idempotent updates handled repeat events without applying the same status change twice.', sr: 'Polaznici su mogli da plate karticom ili bankovnim transferom. Kod kartičnih uplata sistem je proveravao potpis Stripe obaveštenja pre označavanja uplate kao plaćene. Ponovljena obaveštenja nisu ponovo menjala status.' },
 }
 
 export const selectedProjects = [

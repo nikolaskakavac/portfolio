@@ -2,7 +2,7 @@
 
 ## Positioning and evidence
 
-Independent software development and digital solutions studio for Balkan and international business owners and agency partners. Communicate the existing commercial offer clearly in English and Serbian Latin. Preserve all existing copy, qualifications, routes, case studies, portfolio classifications and verified project facts. SkaleDigitals is the brand. Never imply a large team or invent metrics, testimonials, clients, logos or urgency. Preserve the working inquiry email until a verified replacement is provided.
+Independent software development and digital solutions studio for Balkan and international business owners and agency partners. Communicate the existing commercial offer clearly in English and Serbian Latin (Ekavian). Preserve all existing copy, qualifications, routes, case studies, portfolio classifications and verified project facts. SkaleDigitals is the brand. Never imply a large team or invent metrics, testimonials, clients, logos or urgency. Preserve the working inquiry email until a verified replacement is provided.
 
 ## Visual system
 
@@ -20,7 +20,7 @@ Independent software development and digital solutions studio for Balkan and int
 3. Selected client work: ArbexFund and AgentMasterclass first. The authentic ArbexFund plan-selection screenshot and existing project imagery carry the presentation. Use subtle 3D perspective and layered shadows, flatten on mobile. A still poster is used until an approved MP4/WebM is supplied. Project classifications remain visible and case-study captions identify demonstration environments.
 4. Services: four full-width product-led compositions, alternating navy, blue-tinted and cyan-tinted surfaces; diagonal transitions only at selected boundaries. The shared service introduction identifies the four interface concepts; individual visuals use realistic demonstration data without repetitive captions. Motion illustrates payment and workflow states. Use authentic or clearly illustrative assets.
 5. Connected workflow: keep all six booking-to-follow-up steps in the existing example context. Tech stack strip uses established technologies and a repeatable, pausable text sequence; no invented client logos.
-6. Engineering Lab: separate darker panel for Cogniva and Tournament Ticketing, with restrained mono labels and a faint source-derived code texture. Keep the independent/university attribution and verified implementation.
+6. Engineering Lab: separate darker panel for Cogniva and Tournament Ticketing, with restrained mono labels. Keep the independent/university attribution and verified implementation.
 7. Agency partnerships, process, about and footer retain their existing content, labels, functionality and routes. Contact uses accessible native radio chips for project type, optional budget and timeline, with inline validation, visible focus and the existing Web3Forms delivery mechanism. The contact introduction includes the three next steps and the owner's usual 24-hour response target. Footer includes the approved LinkedIn, GitHub and Instagram destinations.
 
 ## Interaction, accessibility and performance
