@@ -29,6 +29,7 @@
   .service-showcase { padding-block: 42px; }
 }
 @media (max-width: 560px) {
+  .services-section { content-visibility: auto; contain-intrinsic-block-size: auto clamp(4100px, calc(4950px - 185vw), 4460px); overflow-clip-margin: 24px; }
   .service-showcase { padding-block: 36px; }
   .service-row { gap: 22px; }
   .service-ai::before { top: -10px; height: 10px; }
@@ -37,6 +38,9 @@
 .connected-workflow { margin: 0; }
 @media (min-width: 961px) {
   .connected-workflow { content-visibility: auto; contain-intrinsic-block-size: auto 650px; overflow-clip-margin: 24px; }
+}
+@media (max-width: 560px) {
+  .connected-workflow { content-visibility: auto; contain-intrinsic-block-size: auto clamp(800px, calc(1185px - 80vw), 940px); overflow-clip-margin: 24px; }
 }
 .workflow-layout { display: grid; grid-template-columns: minmax(0, .82fr) minmax(0, 1.18fr); background: var(--surface-soft); }
 .workflow-booking { display: flex; flex-direction: column; min-width: 0; padding: clamp(24px, 3.5vw, 54px); background: var(--bg); color: var(--text); }

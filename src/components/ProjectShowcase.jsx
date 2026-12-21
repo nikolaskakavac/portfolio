@@ -1,8 +1,11 @@
 import { useEffect, useRef, useState } from 'react'
+import { projectImageAlt } from '../project-image-alt.js'
 
 export default function ProjectShowcase({ project, lang, labels, asset, motionPaused }) {
   const paired = Boolean(project.detailImage && project.id === 'agentmasterclass')
   const poster = project.previewImage || project.showcaseImage || project.desktop
+  const smallPoster = project.previewSmallImage || project.showcaseSmallImage
+  const smallWidth = project.previewSmallImage ? 640 : 720
   const width = project.id === 'arbexfund' ? project.imageWidth : project.showcaseWidth || project.imageWidth
   const height = project.id === 'arbexfund' ? project.imageHeight : project.showcaseHeight || project.imageHeight
   const recording = project.recording
@@ -39,8 +42,8 @@ export default function ProjectShowcase({ project, lang, labels, asset, motionPa
       {hasRecording ? <video ref={videoRef} className="showcase-desktop" poster={asset(poster)} width={width} height={height} autoPlay={playing} muted loop playsInline preload="none" aria-label={`${project.title}, ${lang === 'sr' ? 'snimak interfejsa' : 'interface recording'}`}>
         {recording.webm && <source src={asset(recording.webm)} type="video/webm" />}
         {recording.mp4 && <source src={asset(recording.mp4)} type="video/mp4" />}
-      </video> : <img className="showcase-desktop" src={asset(poster)} srcSet={project.previewSmallImage ? `${asset(project.previewSmallImage)} 640w, ${asset(poster)} 1160w` : undefined} sizes={project.previewSmallImage ? '(max-width: 560px) 80vw, 40vw' : undefined} alt={`${project.title}, ${labels.desktop}`} width={width} height={height} loading="lazy" decoding="async" />}
-      {paired && <img className="showcase-mobile" src={asset(project.detailImage)} alt={`${project.title}, ${project.detailCaption[lang]}`} width={project.detailWidth} height={project.detailHeight} loading="lazy" decoding="async" />}
+      </video> : <img className="showcase-desktop" src={asset(poster)} srcSet={smallPoster ? `${asset(smallPoster)} ${smallWidth}w, ${asset(poster)} ${width}w` : undefined} sizes={smallPoster ? (paired ? '(max-width: 560px) 66vw, 32vw' : '(max-width: 560px) 80vw, 40vw') : undefined} alt={projectImageAlt(poster, lang, `${project.title}, ${labels.desktop}`)} width={width} height={height} loading="lazy" decoding="async" />}
+      {paired && <img className="showcase-mobile" src={asset(project.detailImage)} srcSet={project.detailSmallImage ? `${asset(project.detailSmallImage)} 200w, ${asset(project.detailImage)} ${project.detailWidth}w` : undefined} sizes={project.detailSmallImage ? '(max-width: 560px) 24vw, 12vw' : undefined} alt={projectImageAlt(project.detailImage, lang, `${project.title}, ${project.detailCaption[lang]}`)} width={project.detailWidth} height={project.detailHeight} loading="lazy" decoding="async" />}
     </div>
     {hasRecording && <p className="project-media-status">{lang === 'sr' ? 'Snimak interfejsa' : 'Interface recording'}</p>}
   </div>

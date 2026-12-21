@@ -448,6 +448,13 @@ button, input, select, textarea { border: 0; }
 }
 
 @media (max-width: 560px) {
+  .systems-section, .engineering-lab, .partners-section, .process-section, .about-section { content-visibility: auto; overflow-clip-margin: 24px; }
+  .systems-section { contain-intrinsic-block-size: auto clamp(980px, calc(1620px - 135vw), 1320px); }
+  .engineering-lab { contain-intrinsic-block-size: auto clamp(1030px, calc(790px + 80vw), 1240px); }
+  .partners-section { contain-intrinsic-block-size: auto clamp(560px, calc(1090px - 90vw), 790px); }
+  .process-section { contain-intrinsic-block-size: auto clamp(490px, calc(900px - 70vw), 710px); }
+  .about-section { contain-intrinsic-block-size: auto clamp(590px, calc(1090px - 115vw), 810px); }
+  .contact-section .contact-inner { content-visibility: auto; contain-intrinsic-block-size: auto clamp(1560px, calc(2480px - 170vw), 2000px); overflow-clip-margin: 24px; }
   .hero-inner h1 span { display: inline; }
   .form-choice:has(input[name="type"]) .form-chips { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .form-choice:has(input[name="type"]) .form-chip { padding-inline: 9px; }

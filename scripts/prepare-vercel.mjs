@@ -18,6 +18,7 @@ if (paths.some((path) => !/^\/(?:[a-z0-9-]+\/)*$/.test(path))) throw new Error('
 
 const routes = paths.flatMap((path) => [
   ...(path === '/' ? [] : [{ src: `^${path.slice(0, -1)}$`, status: 308, headers: { Location: path } }]),
+  { src: `^${path}index\\.html$`, status: 308, headers: { Location: path } },
   { src: `^${path}$`, dest: `${path}index.html` },
 ])
 

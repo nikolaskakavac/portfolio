@@ -1,10 +1,15 @@
 import { HiChevronRight, HiArrowTopRightOnSquare } from 'react-icons/hi2'
-import { liveDestination, projectLabel } from '../projects.js'
+import { isEngineeringProject, liveDestination, projectLabel, projectStatusLabel } from '../projects.js'
+import { projectImageAlt } from '../project-image-alt.js'
 
 export default function CaseStudy({ project, lang, t, home, asset }) {
   const isSerbian = lang === 'sr'
   const isConcept = project.classification === 'concept'
+  const engineering = isEngineeringProject(project)
+  const workLink = `${home}#${engineering ? 'engineering-lab' : 'work'}`
+  const workLabel = engineering ? (isSerbian ? 'Inženjerski projekti' : 'Engineering Lab') : isConcept ? (isSerbian ? 'Izdvojeni projekti' : 'Selected work') : (isSerbian ? 'Klijentski projekti' : 'Selected client work')
   const live = liveDestination(project)
+  const imageSizes = '(max-width: 768px) 84vw, (max-width: 1440px) 85vw, 1480px'
   const media = [
     { path: project.mobile, width: project.mobileWidth, height: project.mobileHeight, caption: t.work.mobile },
     { path: project.detailImage, width: project.detailWidth, height: project.detailHeight, caption: project.detailCaption?.[lang] },
@@ -17,8 +22,8 @@ export default function CaseStudy({ project, lang, t, home, asset }) {
     <main className="case-page" id="main-content" tabIndex={-1}>
       <article className="shell case-layout">
         <header className="case-header">
-          <a className="case-back" href={`${home}#work`}>{isSerbian ? 'Svi projekti' : 'All projects'}</a>
-          <p className="section-kicker">{[projectLabel(project, lang), project.eyebrow[lang]].filter(Boolean).join(' · ')}</p>
+          <a className="case-back" href={workLink}>{workLabel}</a>
+          <p className="section-kicker">{[projectLabel(project, lang), project.eyebrow[lang], projectStatusLabel(project, lang)].filter(Boolean).join(' · ')}</p>
           <h1>{project.title}</h1>
           <p className="case-intro">{project.summary[lang]}</p>
           <p className="case-services">{project.services[lang].join(' · ')}</p>
@@ -32,15 +37,15 @@ export default function CaseStudy({ project, lang, t, home, asset }) {
           {project.outcomes[lang].map(([value, label]) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}
         </dl>}
         {project.showcaseImage && <figure className="case-visual">
-          <img src={asset(project.showcaseImage)} alt={project.showcaseNote[lang]} width={project.showcaseWidth} height={project.showcaseHeight} fetchPriority="high" decoding="async" />
+          <img src={asset(project.showcaseImage)} srcSet={project.showcaseSmallImage ? `${asset(project.showcaseSmallImage)} 720w, ${asset(project.showcaseImage)} ${project.showcaseWidth}w` : undefined} sizes={project.showcaseSmallImage ? imageSizes : undefined} alt={projectImageAlt(project.showcaseImage, lang, `${project.title}, ${project.showcaseNote[lang]}`)} width={project.showcaseWidth} height={project.showcaseHeight} fetchPriority="high" decoding="async" />
           <figcaption className="case-screenshot-note">{project.showcaseNote[lang]}</figcaption>
         </figure>}
         {project.desktop && <figure className="case-visual">
-          <img src={asset(project.desktop)} alt={`${project.title}, ${t.work.desktop}`} width={project.imageWidth} height={project.imageHeight} fetchPriority={project.showcaseImage ? undefined : 'high'} loading={project.showcaseImage ? 'lazy' : undefined} />
+          <img src={asset(project.desktop)} srcSet={project.previewSmallImage ? `${asset(project.previewSmallImage)} 640w, ${asset(project.desktop)} ${project.imageWidth}w` : undefined} sizes={project.previewSmallImage ? imageSizes : undefined} alt={projectImageAlt(project.desktop, lang, `${project.title}, ${t.work.desktop}`)} width={project.imageWidth} height={project.imageHeight} fetchPriority={project.showcaseImage ? undefined : 'high'} loading={project.showcaseImage ? 'lazy' : undefined} decoding="async" />
           {project.screenshotNote && <figcaption className="case-screenshot-note">{project.screenshotNote[lang]}</figcaption>}
         </figure>}
         {project.id === 'tournament-ticketing' && <figure className="case-visual">
-          <img src={asset('work/tournament-ticket-desktop.jpg')} alt={isSerbian ? 'Izbor ulaznica' : 'Ticket selection'} width={1440} height={960} loading="lazy" decoding="async" />
+          <img src={asset('work/tournament-ticket-desktop.jpg')} alt={projectImageAlt('work/tournament-ticket-desktop.jpg', lang)} width={1440} height={960} loading="lazy" decoding="async" />
           <figcaption className="case-screenshot-note">{isSerbian ? 'Interfejs za kupovinu ulaznica' : 'Ticket purchase interface'}</figcaption>
         </figure>}
         {project.presentation && <section className="case-presentation" aria-labelledby="presentation-title">
@@ -71,7 +76,7 @@ export default function CaseStudy({ project, lang, t, home, asset }) {
         {media.length > 0 && <div className="case-mobile-gallery">
           {media.map(({ path, width, height, caption }) => (
             <figure key={path}>
-              <img src={asset(path)} alt={`${project.title}, ${caption}`} width={width} height={height} loading="lazy" decoding="async" />
+              <img src={asset(path)} alt={projectImageAlt(path, lang, `${project.title}, ${caption}`)} width={width} height={height} loading="lazy" decoding="async" />
               <figcaption>{caption}</figcaption>
             </figure>
           ))}
@@ -93,7 +98,7 @@ export default function CaseStudy({ project, lang, t, home, asset }) {
         </section>}
         <div className="case-footer">
           <a className="button button-primary" href={`${home}#contact`}>{t.hero.primary}<HiChevronRight aria-hidden="true" /></a>
-          <a className="case-back" href={`${home}#work`}>{isSerbian ? 'Svi projekti' : 'All projects'}</a>
+          <a className="case-back" href={workLink}>{workLabel}</a>
         </div>
       </article>
     </main>

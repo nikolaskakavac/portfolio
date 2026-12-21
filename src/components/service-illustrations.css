@@ -163,6 +163,11 @@
 }
 @media (max-width: 560px) {
   .service-artwork { padding: 2px 2px 10px; }
+  .service-artwork { content-visibility: auto; overflow-clip-margin: 24px; }
+  .service-software .service-artwork { contain-intrinsic-block-size: auto 590px; }
+  .service-payments .service-artwork { contain-intrinsic-block-size: auto 743px; }
+  .service-ai .service-artwork { contain-intrinsic-block-size: auto 665px; }
+  .service-shop .service-artwork { contain-intrinsic-block-size: auto clamp(574px, calc(357px + 66.67vw), 730px); }
   .operations-window { grid-template-columns: 1fr; }
   .operations-sidebar { flex-direction: row; gap: 6px; justify-content: space-between; align-items: center; padding: 9px 10px; }
   .operations-sidebar ul { display: flex; gap: 2px; }
@@ -194,6 +199,7 @@
   .storefront-thumbnail { width: 100%; max-width: 96px; }
 }
 @media (max-width: 360px) {
+  .service-ai .service-artwork { contain-intrinsic-block-size: auto 720px; }
   .operations-sidebar { gap: 4px; padding-inline: 7px; }
   .operations-sidebar li { padding-inline: 4px; }
   .operations-brand { font-size: .74rem; }

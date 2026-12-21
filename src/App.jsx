@@ -8,7 +8,9 @@ import TechStackStrip from './components/TechStackStrip'
 import InquiryForm from './components/InquiryForm'
 import { AgencyHandoff, ConnectedWorkflow, ServiceShowcases } from './components/StudioShowcase'
 import { featuredProject, portfolioGroups, projectLabel } from './projects.js'
-import { pagePath, siteDescription, siteUrl, socialPreview } from './site.js'
+import { pagePath, studioSocialLinks } from './site.js'
+import { agencyPartnership } from './services.js'
+import { projectImageAlt } from './project-image-alt.js'
 import './index.css'
 
 const inquiryAccessKey = import.meta.env.VITE_WEB3FORMS_ACCESS_KEY?.trim()
@@ -19,19 +21,14 @@ const copy = {
     nav: { work: 'Work', services: 'Services', process: 'Process', about: 'About', contact: 'Contact' },
     hero: { eyebrow: 'Independent software and automation studio', title: ['Digital systems built', 'around your business.'], body: 'We build custom software, websites and automations that simplify operations, connect your tools and help your business grow.', primary: 'Discuss your project', secondary: 'Explore our work', client: 'Client project', caseStudy: 'View case study', desktopAlt: 'AgentMasterclass homepage for desktop', mobileAlt: 'AgentMasterclass homepage on mobile' },
     groups: { client: 'Featured client work', lab: 'Engineering Lab', additional: 'Additional selected work' },
-    partners: { title: 'Development for agencies', body: 'Engineering support for a defined project or an ongoing collaboration. We build frontends, full-stack applications and APIs for agencies in the Balkans and abroad.', detail: 'We agree on scope, handoff, testing and documentation up front. White-label delivery and confidentiality can be agreed for each engagement.', cta: 'Discuss an agency partnership' },
+    partners: agencyPartnership.en,
     work: { title: 'Selected work', view: 'View case study', desktop: 'desktop preview', mobile: 'mobile preview' },
-    services: { title: 'What we build', body: 'Make sales easier, manage daily operations or connect the tools you already use.', scope: 'Explore four interface concepts.', items: [
-      ['Websites & E-commerce', 'Make it easier for customers to understand your offer, book an appointment or buy online.', 'Web design and development · Landing pages · Online stores · Booking'],
-      ['Custom Software & Business Systems', 'Manage customers, appointments and daily operations in one place, or turn a product idea into a working first version.', 'Custom CRM · Internal tools · Dashboards · Client portals · SaaS and MVP development'],
-      ['AI & Workflow Automation', 'Reduce repetitive admin work by routing enquiries, extracting data from documents or adding an assistant to an existing app.', 'AI integration · AI assistants · Document retrieval · Workflow automation'],
-      ['Payment Systems & Integrations', 'Connect checkout, incoming payment events and customer records so staff can follow transactions in one place.', 'Stripe and crypto integrations · Webhooks · Transaction records · Third-party APIs'],
-    ] },
+    services: { title: 'What we build', body: 'Make sales easier, manage daily operations or connect the tools you already use.', scope: 'Explore four interface concepts.' },
     systems: { title: 'One booking. Everything else happens automatically.', body: 'See how a connected booking, customer record, payment and reminder can save a service business repetitive administrative work.', steps: [
       ['Website', 'A visitor chooses a service.'], ['Booking', 'They select a time.'], ['Customer record', 'The booking updates the customer record.'], ['Operations', 'Staff see the next appointment.'], ['Payments', 'The payment is linked to the booking.'], ['Follow-up', 'A reminder goes out automatically.'],
     ] },
-    process: { title: 'From first call to launch', steps: [['Discovery', 'We agree on the problem and who will use the solution.'], ['Proposal', 'We clarify the scope, budget and schedule.'], ['Design and build', 'You review the key screens and workflows as we build them.'], ['Test and launch', 'We test the main tasks, publish the work and show you how to use it.'], ['After launch', 'We agree on support and which improvements to tackle next.']] },
-    about: { eyebrow: 'About the studio', title: 'Independent by design.', body: 'SkaleDigitals is an independent studio for software development and digital solutions. We take projects from the first brief through design, development and launch.', second: 'We agree on what the project needs to do, explain technical decisions in plain language and show you how to use what we build.' },
+    process: { title: 'From first call to launch', steps: [['Discovery', 'We agree on the problem and who will use the solution.'], ['Proposal', 'Price and timeline depend on features and integrations. We agree on both in a written proposal.'], ['Design and build', 'You review the key screens and workflows as we build them.'], ['Test and launch', 'We test the main tasks, publish the work and show you how to use it.'], ['After launch', 'We agree on support and which improvements to tackle next.']] },
+    about: { eyebrow: 'About the studio', title: 'Independent by design.', body: 'SkaleDigitals is an independent software development and automation studio for businesses in Serbia, the Balkans and international markets.', second: 'We take projects from the first brief through design, development and launch, explain technical decisions in plain language and show you how to use what we build.' },
     contact: {
       eyebrow: 'Contact', title: 'Tell us what you need.',
       body: 'Tell us what you want to improve, what tools you use today and where you need help. You can also email the studio directly.',
@@ -55,19 +52,14 @@ const copy = {
     nav: { work: 'Projekti', services: 'Usluge', process: 'Proces', about: 'O nama', contact: 'Kontakt' },
     hero: { eyebrow: 'Nezavisni studio za softver i automatizaciju', title: ['Digitalni sistemi za', 'vaše poslovanje.'], body: 'Izrađujemo softver po meri, sajtove i automatizacije koje olakšavaju svakodnevni rad, povezuju vaše alate i pomažu razvoju poslovanja.', primary: 'Razgovarajmo o projektu', secondary: 'Pogledajte radove', client: 'Projekat za klijenta', caseStudy: 'O projektu', desktopAlt: 'Naslovna strana sajta AgentMasterclass na računaru', mobileAlt: 'Naslovna strana sajta AgentMasterclass na telefonu' },
     groups: { client: 'Izdvojeni klijentski projekti', lab: 'Inženjerski projekti', additional: 'Ostali izdvojeni radovi' },
-    partners: { title: 'Razvoj za digitalne agencije', body: 'Podrška za jedan projekat ili dugoročniju saradnju. Za agencije iz regiona i inostranstva razvijamo korisničke interfejse, kompletne aplikacije i API-je.', detail: 'Unapred dogovaramo obim posla, predaju, testiranje i dokumentaciju. Rad pod vašim brendom i poverljivost uređujemo dogovorom.', cta: 'Razgovarajmo o saradnji' },
+    partners: agencyPartnership.sr,
     work: { title: 'Izdvojeni projekti', view: 'Pogledajte projekat', desktop: 'prikaz na računaru', mobile: 'prikaz na telefonu' },
-    services: { title: 'Šta izrađujemo', body: 'Olakšajte prodaju i svakodnevni rad ili povežite alate koje već koristite.', scope: 'Pogledajte kako takva rešenja mogu izgledati.', items: [
-      ['Sajtovi i online prodavnice', 'Pomozite kupcima da brzo razumeju ponudu, rezervišu termin ili kupe proizvod preko sajta.', 'Dizajn i izrada sajtova · Stranice za kampanje · Online prodavnice · Rezervacije'],
-      ['Softver po meri', 'Vodite klijente, termine i svakodnevne poslove na jednom mestu ili razvijte prvu verziju novog proizvoda.', 'CRM · Interni alati · Poslovni pregledi · Portali za klijente · Aplikacije na pretplatu'],
-      ['AI i automatizacija', 'Smanjite ručni rad: automatski prosledite upite, preuzmite podatke iz dokumenata ili dodajte AI asistenta postojećoj aplikaciji.', 'Ugradnja AI funkcija · Asistenti i agenti za zadatke · Obrada dokumenata · Automatizacija poslovnih procesa'],
-      ['Plaćanja i integracije', 'Povežite naplatu, obaveštenja o uplatama i podatke o kupcima da biste mogli pratiti transakcije na jednom mestu.', 'Stripe i kripto plaćanja · Webhook obaveštenja · Evidencija transakcija · API integracije'],
-    ] },
+    services: { title: 'Šta izrađujemo', body: 'Olakšajte prodaju i svakodnevni rad ili povežite alate koje već koristite.', scope: 'Pogledajte kako takva rešenja mogu izgledati.' },
     systems: { title: 'Jedna rezervacija. Sve ostalo ide automatski.', body: 'Primer kako povezivanje rezervacija, evidencije klijenata, uplata i podsetnika može smanjiti svakodnevni administrativni posao.', steps: [
       ['Sajt', 'Posetilac bira uslugu.'], ['Rezervacija', 'Bira slobodan termin.'], ['Evidencija klijenata', 'Rezervacija ažurira zapis o klijentu.'], ['Organizacija rada', 'Zaposleni vide naredni termin.'], ['Plaćanje', 'Uplata se povezuje sa rezervacijom.'], ['Podsetnik', 'Klijent automatski dobija podsetnik.'],
     ] },
-    process: { title: 'Od prvog razgovora do objave', steps: [['Razgovor', 'Dogovaramo koji problem rešavamo i ko će koristiti rešenje.'], ['Ponuda', 'Utvrđujemo obim posla, budžet i rokove.'], ['Dizajn i izrada', 'Tokom izrade zajedno pregledamo ključne ekrane i korake.'], ['Provera i objava', 'Testiramo glavne zadatke, objavljujemo projekat i pokazujemo vam kako se koristi.'], ['Posle objave', 'Dogovaramo podršku i naredna unapređenja.']] },
-    about: { eyebrow: 'O studiju', title: 'Nezavisan studio.', body: 'SkaleDigitals razvija softver i digitalna rešenja za poslovanje. Vodimo projekat od prvog razgovora do dizajna, izrade i objave.', second: 'Dogovaramo šta vam je potrebno, tehničke odluke objašnjavamo jednostavno i pokazujemo vam kako da koristite rešenje nakon objave.' },
+    process: { title: 'Od prvog razgovora do objave', steps: [['Razgovor', 'Dogovaramo koji problem rešavamo i ko će koristiti rešenje.'], ['Ponuda', 'Cena i rok zavise od funkcija i integracija. Utvrđujemo ih u pisanoj ponudi.'], ['Dizajn i izrada', 'Tokom izrade zajedno pregledamo ključne ekrane i korake.'], ['Provera i objava', 'Testiramo glavne zadatke, objavljujemo projekat i pokazujemo vam kako se koristi.'], ['Posle objave', 'Dogovaramo podršku i naredna unapređenja.']] },
+    about: { eyebrow: 'O studiju', title: 'Nezavisan studio.', body: 'SkaleDigitals je nezavisni studio za razvoj softvera i automatizaciju poslovanja. Radimo sa firmama iz Srbije, regiona i inostranstva.', second: 'Vodimo projekat od prvog razgovora do dizajna, izrade i objave, objašnjavamo tehničke odluke i pokazujemo vam kako da koristite rešenje.' },
     contact: {
       eyebrow: 'Kontakt', title: 'Recite nam šta vam treba.',
       body: 'Opišite šta želite da unapredite, koje alate već koristite i gde vam treba pomoć. Možete nam pisati i direktno na imejl.',
@@ -148,10 +140,7 @@ function App({ page }) {
     return () => observer.disconnect()
   }, [page])
 
-  const structuredData = { '@context': 'https://schema.org', '@type': 'Organization', '@id': `${siteUrl}/#studio`, name: 'SkaleDigitals', description: siteDescription[lang], url: siteUrl + home, email: 'skaledigitalss@gmail.com', image: siteUrl + socialPreview[lang], sameAs: ['https://instagram.com/skaledigitals'] }
-
   return <div className="site-shell" data-motion-paused={motionPaused || undefined} style={{ '--brand-mark': `url("${withBase('brand/sd-monogram.png')}")` }}>
-    {!project && !notFound && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replace(/</g, '\\u003c') }} />}
     <a className="skip-link" href="#main-content">{lang === 'sr' ? 'Pređi na sadržaj' : 'Skip to content'}</a>
     <PremiumNavbar lang={lang} project={project} home={home} sectionRoot={sectionRoot} labels={t.nav} />
     {project ? <CaseStudy project={project} lang={lang} t={t} home={home} asset={withBase} /> : notFound ? (
@@ -175,20 +164,20 @@ function App({ page }) {
           </div>
           <a className="hero-product" href="https://aurea.skaledigitals.com/" target="_blank" rel="noreferrer" aria-label={lang === 'sr' ? 'Otvori AUREA Properties koncept' : 'Open AUREA Properties concept'}>
             <span className="hero-stack">
-              <img className="hero-screen hero-screen-rear" src={withBase(featuredProject.desktop)} alt="" width={featuredProject.imageWidth} height={featuredProject.imageHeight} loading="lazy" decoding="async" />
+              <img className="hero-screen hero-screen-rear" src={withBase(featuredProject.desktop)} srcSet={`${withBase(featuredProject.previewSmallImage)} 640w, ${withBase(featuredProject.desktop)} ${featuredProject.imageWidth}w`} sizes="(max-width: 960px) 1px, 30vw" alt={projectImageAlt(featuredProject.desktop, lang)} width={featuredProject.imageWidth} height={featuredProject.imageHeight} loading="lazy" decoding="async" />
               <img
                 className="hero-screen hero-screen-front"
                 src={withBase('work/aurea-hero-1440.webp')}
                 srcSet={`${withBase('work/aurea-hero-720.webp')} 720w, ${withBase('work/aurea-hero-1440.webp')} 1440w`}
                 sizes="(max-width: 960px) 92vw, 34vw"
-                alt={lang === 'sr' ? 'AUREA Properties, koncept sajta za nekretnine' : 'AUREA Properties real estate website concept'}
+                alt={projectImageAlt('work/aurea-hero-1440.webp', lang)}
                 width={1440}
                 height={900}
                 decoding="async"
                 fetchPriority="high"
               />
               <span className="hero-phone" aria-hidden="true">
-                <img src={withBase(featuredProject.detailImage)} alt="" width={featuredProject.detailWidth} height={featuredProject.detailHeight} loading="lazy" decoding="async" />
+                <img src={withBase(featuredProject.detailImage)} srcSet={`${withBase(featuredProject.detailSmallImage)} 200w, ${withBase(featuredProject.detailImage)} ${featuredProject.detailWidth}w`} sizes="(max-width: 960px) 1px, 7vw" alt={projectImageAlt(featuredProject.detailImage, lang)} width={featuredProject.detailWidth} height={featuredProject.detailHeight} loading="lazy" decoding="async" />
               </span>
             </span>
             <span className="hero-product-caption"><strong>AUREA Properties · {lang === 'sr' ? 'Koncept' : 'Concept'}</strong><HiChevronRight aria-hidden="true" /></span>
@@ -212,7 +201,7 @@ function App({ page }) {
             <p>{t.services.body} {t.services.scope}</p>
           </header>
         </div>
-        <ServiceShowcases items={t.services.items} lang={lang} motionPaused={motionPaused} />
+        <ServiceShowcases lang={lang} motionPaused={motionPaused} />
       </section>
 
       <section className="section systems-section" aria-labelledby="systems-title">
@@ -315,9 +304,7 @@ function App({ page }) {
             <a href={`${sectionRoot}#work`}>{t.nav.work}</a><a href={`${sectionRoot}#services`}>{t.nav.services}</a><a href={`${sectionRoot}#process`}>{t.nav.process}</a><a href={`${sectionRoot}#about`}>{t.nav.about}</a><a href={`${sectionRoot}#contact`}>{t.nav.contact}</a>
           </nav>
           <div className="footer-socials">
-            <a href="https://instagram.com/skaledigitals" target="_blank" rel="noreferrer">Instagram</a>
-            <a href="https://www.linkedin.com/in/nikolaskakavac" target="_blank" rel="noreferrer">LinkedIn</a>
-            <a href="https://github.com/nikolaskakavac" target="_blank" rel="noreferrer">GitHub</a>
+            {Object.entries(studioSocialLinks).map(([name, href]) => <a key={name} href={href} target="_blank" rel="noreferrer">{name}</a>)}
           </div>
         </div>
         <a className="footer-brand" href={`${sectionRoot}#top`} aria-label={lang === 'sr' ? 'SkaleDigitals početna' : 'SkaleDigitals home'}>SkaleDigitals</a>

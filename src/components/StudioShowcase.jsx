@@ -1,5 +1,8 @@
 import { HiChevronRight } from 'react-icons/hi2'
 import ServiceIllustration from './ServiceIllustrations'
+import { projects, projectLabel } from '../projects.js'
+import { pagePath } from '../site.js'
+import { serviceCatalog } from '../services.js'
 import './studio-showcase.css'
 
 const examples = {
@@ -25,17 +28,16 @@ export function AgencyHandoff({ lang }) {
   </div>
 }
 
-export function ServiceShowcases({ items, lang, motionPaused }) {
-  const kinds = ['software', 'payments', 'ai', 'shop']
+export function ServiceShowcases({ lang, motionPaused }) {
   return <div className="service-showcases">
-    {kinds.map((kind, index) => {
-      const [title, body, details] = items[[1, 3, 2, 0][index]]
+    {serviceCatalog.map(({ kind, caseId, [lang]: { title, body, details } }) => {
+      const evidence = projects.find(project => project.id === caseId)
       return <article className={`service-showcase service-${kind}`} id={`service-${kind}`} key={kind}>
         <div className="shell service-row">
           <div className="service-copy">
             <h3>{title}</h3>
             <p>{body}</p>
-            <p className="service-capabilities">{details}</p>
+            <p className="service-capabilities">{details}{evidence && <> · <a href={pagePath(lang, evidence)}>{evidence.title} ({projectLabel(evidence, lang)})</a></>}</p>
             <a className="project-link" href="#contact">{examples[lang].contact}<HiChevronRight aria-hidden="true" /></a>
           </div>
           <ServiceIllustration kind={kind} lang={lang} motionPaused={motionPaused} />

@@ -17,7 +17,7 @@ async function outputFiles(directory = '') {
   return results.flat()
 }
 
-function metadata(page, { languages, pageMetadata, pagePath, siteUrl }, reviewPortfolio) {
+function metadata(page, { languages, pageMetadata, pagePath, siteUrl }, reviewPortfolio, pageStructuredData) {
   const { lang, project, notFound } = page
   const { title, description, image } = pageMetadata(page)
   const canonical = siteUrl + pagePath(lang, project)
@@ -25,12 +25,13 @@ function metadata(page, { languages, pageMetadata, pagePath, siteUrl }, reviewPo
   const imageUrl = siteUrl + image.path
   const meta = (attribute, name, content) => `<meta ${attribute}="${name}" content="${escape(String(content))}">`
   return [
+    ...(lang === 'sr' ? ['inter', 'space-grotesk', 'jetbrains-mono'].map(font => `<link rel="preload" href="/fonts/${font}-sr.woff2" as="font" type="font/woff2" crossorigin>`) : []),
     `<title>${escape(title)}</title>`,
     meta('name', 'description', description),
     meta('name', 'robots', notFound || reviewPortfolio ? 'noindex, follow' : 'index, follow'),
     ...(!notFound ? [
       `<link rel="canonical" href="${canonical}">`,
-      ...languages.map((alternate) => `<link rel="alternate" hreflang="${alternate === 'sr' ? 'sr-Latn' : alternate}" href="${siteUrl + pagePath(alternate, project)}">`),
+      ...languages.map((alternate) => `<link rel="alternate" hreflang="${alternate}" href="${siteUrl + pagePath(alternate, project)}">`),
       `<link rel="alternate" hreflang="x-default" href="${siteUrl + pagePath('en', project)}">`,
       ...Object.entries({
         'og:site_name': 'SkaleDigitals', 'og:type': project ? 'article' : 'website', 'og:url': canonical,
@@ -41,6 +42,7 @@ function metadata(page, { languages, pageMetadata, pagePath, siteUrl }, reviewPo
         'twitter:card': 'summary_large_image', 'twitter:title': title, 'twitter:description': description,
         'twitter:image': imageUrl, 'twitter:image:alt': image.alt,
       }).map(([name, content]) => meta('name', name, content)),
+      ...(!reviewPortfolio ? [`<script type="application/ld+json">${JSON.stringify(pageStructuredData(page)).replace(/</g, '\\u003c')}</script>`] : []),
     ] : []),
   ].join('\n    ')
 }
@@ -48,6 +50,7 @@ function metadata(page, { languages, pageMetadata, pagePath, siteUrl }, reviewPo
 try {
   const { projects, reviewPortfolio } = await server.ssrLoadModule('/src/projects.js')
   const site = await server.ssrLoadModule('/src/site.js')
+  const { pageStructuredData } = await server.ssrLoadModule('/src/structured-data.js')
   const { languages, pagePath, siteUrl } = site
   const pages = languages.flatMap((lang) => [{ lang }, ...projects.map((project) => ({ lang, project }))])
   const { renderPage } = await server.ssrLoadModule('/src/entry-server.jsx')
@@ -57,7 +60,7 @@ try {
     const key = page.notFound ? '404' : path
     const html = template
       .replace('<html lang="en">', `<html lang="${page.lang === 'sr' ? 'sr-Latn' : 'en'}">`)
-      .replace(/<!-- page metadata -->[\s\S]*?<!-- end page metadata -->/, () => metadata(page, site, reviewPortfolio))
+      .replace(/<!-- page metadata -->[\s\S]*?<!-- end page metadata -->/, () => metadata(page, site, reviewPortfolio, pageStructuredData))
       .replace('<div id="root"></div>', () => `<div id="root" data-page="${key}">${renderPage(page)}</div>`)
     await mkdir(page.notFound ? output : resolve(output, `.${path}`), { recursive: true })
     await writeFile(file, html)

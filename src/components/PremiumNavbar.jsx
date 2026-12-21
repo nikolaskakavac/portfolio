@@ -30,17 +30,21 @@ export default function PremiumNavbar({ lang, project, home, sectionRoot, labels
     const sections = ['work', 'services', 'engineering-lab', 'process', 'about', 'contact']
       .map(id => document.getElementById(id))
       .filter(Boolean)
+    const contact = sections.find(section => section.id === 'contact')
     let frame = 0
 
     const updateActive = () => {
       frame = 0
+      if (window.scrollY === 0) {
+        setActiveSection(null)
+        return
+      }
       const line = headerRef.current.getBoundingClientRect().bottom + 20
       const visible = sections.find(section => {
         const { top, bottom } = section.getBoundingClientRect()
         return top <= line && bottom > line
       })
-      const contact = document.getElementById('contact')
-      const atBottom = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2
+      const atBottom = !visible && window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2
       const id = visible?.id ?? (atBottom && contact?.getBoundingClientRect().bottom > line ? 'contact' : null)
       setActiveSection(id === 'engineering-lab' ? 'work' : id)
     }
@@ -89,7 +93,7 @@ export default function PremiumNavbar({ lang, project, home, sectionRoot, labels
         <div className="language-switch" role="group" aria-label={isSerbian ? 'Izbor jezika' : 'Language selection'}>
           <a lang="en" hrefLang="en" href={pagePath('en', project)} aria-label="EN — English" aria-current={lang === 'en' ? 'page' : undefined}>EN</a>
           <span aria-hidden="true">/</span>
-          <a lang="sr-Latn" hrefLang="sr-Latn" href={pagePath('sr', project)} aria-label="SR — Srpski" aria-current={isSerbian ? 'page' : undefined}>SR</a>
+          <a lang="sr-Latn" hrefLang="sr" href={pagePath('sr', project)} aria-label="SR — Srpski" aria-current={isSerbian ? 'page' : undefined}>SR</a>
         </div>
         <button
           ref={toggleRef}
